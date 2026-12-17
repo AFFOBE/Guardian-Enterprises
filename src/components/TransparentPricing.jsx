@@ -1,9 +1,12 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, hoverScale } from '../utils/animations';
 
+const MotionLink = motion.create(Link);
+
 export default function TransparentPricing() {
   const cards = [
-    { amount: '₹0', label: 'Account Opening Charges', bg: 'bg-orange-50' },
+    { amount: '₹0', label: 'Account Opening Charges', bg: 'bg-brand-50' },
     { amount: '₹0', label: 'Advisory Fee for First Year', bg: 'bg-green-50' },
     { amount: '₹0', label: 'Commission on Mutual Fund SIPs', bg: 'bg-blue-50' },
     { amount: '₹0', label: 'Demat Account Maintenance', bg: 'bg-purple-50' },
@@ -21,9 +24,9 @@ export default function TransparentPricing() {
         {/* Heading */}
         <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-12">
           <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800">
-            <span className="text-orange-500">✦</span>{' '}
+            <span className="text-brand-500">✦</span>{' '}
             TRANSPARENT PRICING. NO HIDDEN CHARGES.{' '}
-            <span className="text-orange-500">✦</span>
+            <span className="text-brand-500">✦</span>
           </h2>
           <div className="w-16 h-1 brand-gradient-bg rounded-full mx-auto mt-3" />
         </motion.div>
@@ -47,13 +50,13 @@ export default function TransparentPricing() {
 
         {/* Link */}
         <motion.div variants={fadeInUp} className="text-center mt-6 sm:mt-8">
-          <motion.a
+          <MotionLink
             whileHover={{ scale: 1.05 }}
-            href="#"
-            className="inline-block text-orange-500 text-sm font-semibold hover:text-orange-600 transition-colors"
+            to="/pricing"
+            className="inline-block text-brand-500 text-sm font-semibold hover:text-brand-600 transition-colors"
           >
             VIEW PRICING →
-          </motion.a>
+          </MotionLink>
         </motion.div>
       </div>
     </motion.section>

@@ -1,6 +1,9 @@
+import { Link } from 'react-router-dom';
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, buttonHover } from '../utils/animations';
+
+const MotionLink = motion.create(Link);
 
 const calculatorTabs = ['SIP Calculator', 'Lumpsum Calculator', 'CAGR Calculator'];
 
@@ -55,7 +58,7 @@ export default function Calculators() {
               className={`rounded-full px-4 sm:px-6 py-2.5 sm:py-3 font-semibold text-xs sm:text-sm transition-all duration-300 ${
                 i === activeTab
                   ? 'brand-gradient-bg text-white shadow-md'
-                  : 'bg-white border-2 border-slate-200 text-slate-600 hover:border-orange-500 hover:text-orange-500'
+                  : 'bg-white border-2 border-slate-200 text-slate-600 hover:border-brand-500 hover:text-brand-500'
               }`}
             >
               {tab} →
@@ -72,7 +75,7 @@ export default function Calculators() {
               <div className="mb-6 sm:mb-8">
                 <div className="flex items-center justify-between mb-2 sm:mb-3">
                   <label className="text-xs sm:text-sm font-medium text-slate-700">Monthly Amount</label>
-                  <span className="font-heading font-bold text-orange-500 text-base sm:text-lg">
+                  <span className="font-heading font-bold text-brand-500 text-base sm:text-lg">
                     ₹{monthly.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -95,7 +98,7 @@ export default function Calculators() {
               <div className="mb-6 sm:mb-8">
                 <div className="flex items-center justify-between mb-2 sm:mb-3">
                   <label className="text-xs sm:text-sm font-medium text-slate-700">Expected Return (p.a.)</label>
-                  <span className="font-heading font-bold text-orange-500 text-base sm:text-lg">{rate}%</span>
+                  <span className="font-heading font-bold text-brand-500 text-base sm:text-lg">{rate}%</span>
                 </div>
                 <input
                   type="range"
@@ -116,7 +119,7 @@ export default function Calculators() {
               <div>
                 <div className="flex items-center justify-between mb-2 sm:mb-3">
                   <label className="text-xs sm:text-sm font-medium text-slate-700">Duration (Years)</label>
-                  <span className="font-heading font-bold text-orange-500 text-base sm:text-lg">{years} yrs</span>
+                  <span className="font-heading font-bold text-brand-500 text-base sm:text-lg">{years} yrs</span>
                 </div>
                 <input
                   type="range"
@@ -135,13 +138,13 @@ export default function Calculators() {
             </div>
 
             {/* Right — Results */}
-            <div className="p-5 sm:p-6 md:p-8 bg-gradient-to-br from-orange-50 to-green-50">
+            <div className="p-5 sm:p-6 md:p-8 bg-gradient-to-br from-brand-50 to-green-50">
               {/* Doughnut Chart */}
               <div className="flex justify-center mb-5 sm:mb-6">
                 <div
                   className="w-32 h-32 sm:w-40 sm:h-40 rounded-full relative"
                   style={{
-                    background: `conic-gradient(#F97316 0% ${investedPct}%, #16A34A ${investedPct}% 100%)`,
+                    background: `conic-gradient(#3355D1 0% ${investedPct}%, #16A34A ${investedPct}% 100%)`,
                   }}
                 >
                   <div className="absolute inset-3 sm:inset-4 bg-white rounded-full flex flex-col items-center justify-center shadow-inner">
@@ -156,7 +159,7 @@ export default function Calculators() {
               {/* Legend */}
               <div className="flex justify-center gap-4 sm:gap-6 mb-5 sm:mb-6">
                 <div className="flex items-center gap-2 text-xs sm:text-sm">
-                  <span className="w-3 h-3 rounded-full bg-orange-500 shrink-0" />
+                  <span className="w-3 h-3 rounded-full bg-brand-500 shrink-0" />
                   <span className="text-slate-600">Invested</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs sm:text-sm">
@@ -179,7 +182,7 @@ export default function Calculators() {
                     +{formatCurrency(Math.round(result.returns))}
                   </span>
                 </div>
-                <div className="flex justify-between items-center bg-white rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 border border-orange-100">
+                <div className="flex justify-between items-center bg-white rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 border border-brand-100">
                   <span className="text-slate-800 font-semibold text-xs sm:text-sm">Total Value</span>
                   <span className="font-heading text-xl sm:text-2xl font-black brand-gradient-text">
                     {formatCurrency(Math.round(result.total))}
@@ -201,13 +204,13 @@ export default function Calculators() {
 
         {/* Explore Link */}
         <motion.div variants={fadeInUp} className="text-center mt-5 sm:mt-6">
-          <motion.a 
+          <MotionLink 
             whileHover={{ scale: 1.05 }}
-            href="#" 
-            className="inline-block text-orange-500 text-sm font-semibold hover:text-orange-600 transition-colors"
+            to="/calculators" 
+            className="inline-block text-brand-500 text-sm font-semibold hover:text-brand-600 transition-colors"
           >
             EXPLORE ALL CALCULATORS →
-          </motion.a>
+          </MotionLink>
         </motion.div>
       </div>
     </motion.section>

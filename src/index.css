@@ -1,18 +1,37 @@
 @import "tailwindcss";
 
+/*
+  Guardian Enterprises theme
+  Deep navy (logo background) + royal blue (actions) + metallic silver (logo mark)
+*/
 @theme {
   --font-heading: 'Plus Jakarta Sans', sans-serif;
   --font-body: 'DM Sans', sans-serif;
+  --font-brand: 'Montserrat', sans-serif;
 
-  --color-brand-orange: #F97316;
+  --color-brand-50: #EEF2FD;
+  --color-brand-100: #DCE4FA;
+  --color-brand-200: #BAC8F2;
+  --color-brand-300: #8FA4E6;
+  --color-brand-400: #5F7CD9;
+  --color-brand-500: #3355D1;
+  --color-brand-600: #2643B4;
+  --color-brand-700: #1D3592;
+  --color-brand-800: #152873;
+  --color-brand-900: #0E1E5B;
+  --color-brand-950: #08123A;
+
+  --color-navy: #0E1E5B;
+  --color-navy-deep: #08123A;
+  --color-silver: #C7CCD8;
+  --color-silver-light: #EEF0F5;
   --color-brand-green: #16A34A;
-  --color-brand-orange-light: #FFF7ED;
   --color-brand-green-light: #F0FDF4;
 }
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -22,19 +41,31 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Gradient utilities removed, replaced with solid colors */
 .brand-gradient-text {
-  color: var(--color-brand-orange);
+  background: linear-gradient(90deg, #2643B4 0%, #3355D1 55%, #5F7CD9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .brand-gradient-bg {
-  background-color: var(--color-brand-orange);
+  background-color: #3355D1;
 }
 
-/* Custom scrollbar hide for nav */
+.navy-gradient-bg {
+  background: radial-gradient(120% 120% at 50% 0%, #1B2F86 0%, #0E1E5B 45%, #08123A 100%);
+}
+
+.silver-text {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DDE1EA 45%, #A9B1C2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -43,7 +74,7 @@ body {
   scrollbar-width: none;
 }
 
-/* Custom range slider styling */
+/* Range slider */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
@@ -61,24 +92,66 @@ input[type="range"]::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #F97316;
+  background: #3355D1;
   cursor: pointer;
   border: 3px solid white;
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 2px 8px rgba(51, 85, 209, 0.4);
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #F97316;
+  background: #3355D1;
   cursor: pointer;
   border: 3px solid white;
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 2px 8px rgba(51, 85, 209, 0.4);
 }
 
-/* Section wrapper — prevents all overflow from absolute elements */
 .section-wrapper {
   position: relative;
   overflow: hidden;
+}
+
+/* Market ticker */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 40s linear infinite;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(220%) skewX(-20deg); }
+}
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+.btn-shine:hover::after {
+  animation: shine 0.8s ease;
 }

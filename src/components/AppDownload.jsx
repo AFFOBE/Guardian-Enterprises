@@ -1,14 +1,13 @@
 import { FaApple, FaGooglePlay } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInLeft, fadeInRight, hoverScale } from '../utils/animations';
-import logo from '../Logo.jpeg';
-import { IPhoneMockup } from 'react-device-mockup';
-import screenshot from '../screenshot.png';
+import { PhoneFrame, MFScreen } from './ui/Visuals';
+import infinity from '../assets/brand/infinity.png';
 
 export default function AppDownload() {
   return (
     <motion.section 
-      className="py-6 sm:py-16 md:py-20 brand-gradient-bg relative overflow-hidden"
+      className="py-10 sm:py-16 md:py-20 navy-gradient-bg relative overflow-hidden"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
@@ -22,22 +21,15 @@ export default function AppDownload() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
           {/* Left — Phone Mockup */}
           <motion.div variants={fadeInLeft} className="flex justify-center order-2 lg:order-1 relative">
-            <IPhoneMockup screenWidth={250} hideStatusBar={true} hideNavBar={true}>
-              <img
-                src={screenshot}
-                alt="Website Preview"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover"
-                }}
-              />
-            </IPhoneMockup>
+            <img src={infinity} alt="" className="absolute left-1/2 top-1/2 w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-10" />
+            <PhoneFrame className="scale-90 sm:scale-100">
+              <MFScreen />
+            </PhoneFrame>
           </motion.div>
 
           {/* Right — CTA */}
           <motion.div variants={fadeInRight} className="text-center lg:text-left order-1 lg:order-2">
-            <p className="text-orange-200 font-heading font-black text-2xl sm:text-3xl md:text-4xl mb-1">
+            <p className="silver-text font-heading font-black text-2xl sm:text-3xl md:text-4xl mb-1">
               1 Lakh+
             </p>
             <p className="text-white font-heading font-black text-xl sm:text-2xl md:text-3xl mb-3 sm:mb-4">
@@ -59,7 +51,7 @@ export default function AppDownload() {
                   placeholder="Enter your mobile number"
                   className="flex-1 px-4 py-2.5 sm:py-3 text-sm text-slate-700 placeholder-slate-400 focus:outline-none border border-white/20 rounded-lg sm:rounded-l-lg sm:rounded-r-none"
                 />
-                <button className="bg-white text-orange-500 px-5 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm hover:bg-slate-50 transition-colors whitespace-nowrap mt-2 sm:mt-0 rounded-lg sm:rounded-l-none sm:rounded-r-lg">
+                <button className="bg-white text-brand-500 px-5 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm hover:bg-slate-50 transition-colors whitespace-nowrap mt-2 sm:mt-0 rounded-lg sm:rounded-l-none sm:rounded-r-lg">
                   Get Started →
                 </button>
               </div>

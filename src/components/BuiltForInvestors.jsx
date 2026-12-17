@@ -56,12 +56,12 @@ export default function BuiltForInvestors() {
                     onClick={() => setActive(i)}
                     className={`rounded-xl p-3 sm:p-4 cursor-pointer transition-all duration-300 border-l-4 ${
                       isActive
-                        ? 'border-l-orange-500 bg-orange-50 shadow-sm'
+                        ? 'border-l-brand-500 bg-brand-50 shadow-sm'
                         : 'border-l-transparent bg-white hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="text-xl shrink-0"><f.icon className={isActive ? 'text-orange-500' : 'text-slate-500'} /></div>
+                      <div className="text-xl shrink-0"><f.icon className={isActive ? 'text-brand-500' : 'text-slate-500'} /></div>
                       <div>
                         <p
                           className={`font-heading font-bold text-sm ${
@@ -82,9 +82,9 @@ export default function BuiltForInvestors() {
           {/* Right — Device Mockups */}
           <motion.div variants={fadeInRight} className="relative pb-8">
             {/* Main Monitor Frame (Windows Style) */}
-            <div className="w-full max-w-md mx-auto bg-[#1C1C1C] rounded-xl overflow-hidden shadow-2xl border border-slate-700">
+            <div className="w-full max-w-md mx-auto bg-navy-deep rounded-xl overflow-hidden shadow-2xl border border-slate-700">
               {/* Windows 11 Title bar */}
-              <div className="flex items-center justify-between pl-3 pr-1 py-1.5 bg-[#2B2B2B]">
+              <div className="flex items-center justify-between pl-3 pr-1 py-1.5 bg-navy">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 brand-gradient-bg rounded-sm shadow-sm" />
                   <span className="text-slate-300 text-[10px] sm:text-xs font-medium">
@@ -114,7 +114,7 @@ export default function BuiltForInvestors() {
               </div>
 
               {/* Dashboard Content */}
-              <div className="bg-slate-900 p-4">
+              <div className="bg-navy-deep p-4">
                 {/* Top Stats Row */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
                   <div className="bg-slate-800 rounded-lg p-2 text-center border border-slate-700/50">
@@ -127,7 +127,7 @@ export default function BuiltForInvestors() {
                   </div>
                   <div className="bg-slate-800 rounded-lg p-2 text-center border border-slate-700/50">
                     <p className="text-[9px] sm:text-[10px] text-slate-400">Active SIPs</p>
-                    <p className="text-orange-400 font-heading font-bold text-xs sm:text-sm">5</p>
+                    <p className="text-brand-400 font-heading font-bold text-xs sm:text-sm">5</p>
                   </div>
                 </div>
 
@@ -140,7 +140,7 @@ export default function BuiltForInvestors() {
                         className="flex-1 rounded-t-[2px] transition-all duration-500"
                         style={{
                           height: `${h}%`,
-                          backgroundColor: i % 2 === 0 ? '#F97316' : '#16A34A',
+                          backgroundColor: i % 2 === 0 ? '#3355D1' : '#16A34A',
                         }}
                       />
                     )

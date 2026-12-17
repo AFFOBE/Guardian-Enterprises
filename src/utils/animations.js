@@ -48,7 +48,7 @@ export const buttonHover = {
   hover: { 
     scale: 1.05, 
     opacity: 0.9,
-    boxShadow: "0px 10px 20px rgba(249, 115, 22, 0.2)",
+    boxShadow: "0px 10px 20px rgba(51, 85, 209, 0.2)",
     transition: { duration: 0.2 } 
   },
   tap: { scale: 0.95 }

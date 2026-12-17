@@ -5,37 +5,37 @@ import { fadeInUp, staggerContainer, hoverScale } from '../utils/animations';
 const investments = [
   {
     icon: FiTrendingUp,
-    bgColor: 'bg-green-100 text-green-600',
+    bgColor: 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white',
     title: 'Mutual Funds',
     desc: 'Invest in professionally managed portfolios for steady long-term growth',
   },
   {
     icon: FiDollarSign,
-    bgColor: 'bg-orange-100 text-orange-600',
+    bgColor: 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white',
     title: 'SIP Investment',
     desc: 'Start a Systematic Investment Plan from just ₹500/month',
   },
   {
     icon: FiClipboard,
-    bgColor: 'bg-blue-100 text-blue-600',
+    bgColor: 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white',
     title: 'IPO / NFO',
     desc: 'Secure part ownership in new ventures and seize high growth potential',
   },
   {
     icon: FiBriefcase,
-    bgColor: 'bg-purple-100 text-purple-600',
+    bgColor: 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white',
     title: 'NPS & Pension',
     desc: 'Plan your retirement with National Pension Scheme advisory',
   },
   {
     icon: FiPieChart,
-    bgColor: 'bg-yellow-100 text-yellow-600',
+    bgColor: 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white',
     title: 'ELSS Tax Saver',
     desc: 'Save tax under Section 80C while earning market-linked returns',
   },
   {
     icon: FiShield,
-    bgColor: 'bg-red-100 text-red-600',
+    bgColor: 'bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white',
     title: 'Insurance',
     desc: 'Protect your family with life, health and term insurance plans',
   },

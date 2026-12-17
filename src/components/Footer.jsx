@@ -1,143 +1,121 @@
-import { FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube } from 'react-icons/fa';
-import { FiAlertTriangle } from 'react-icons/fi';
-import logo from '../Logo.jpeg';
+import { Link } from 'react-router-dom';
+import { FaXTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaFacebookF } from 'react-icons/fa6';
+import { FiAlertTriangle, FiPhone, FiMail } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../utils/animations';
+import logoWhite from '../assets/brand/logo-white.png';
 
 const footerLinks = {
-  'Company Overview': [
-    'Open Free Account',
-    'Brokerage & Charges',
-    'About Us',
-    'Contact Us',
-    'In the Media',
-    'Investor Relations',
-    'Webinars',
-    'Careers',
+  'Trade & Invest': [
+    ['Stocks', '/trade/stocks'],
+    ['Intraday Trading', '/trade/intraday'],
+    ['Futures & Options', '/trade/futures-options'],
+    ['Commodities', '/trade/commodities'],
+    ['ETFs', '/trade/etfs'],
+    ['US Stocks', '/trade/us-stocks'],
+    ['Fixed Deposits', '/trade/fixed-deposits'],
   ],
-  'Investment Options': [
-    'Mutual Funds',
-    'SIP with ₹500',
-    'SIP with ₹1000',
-    'ELSS Tax Saver',
-    'NPS / Pension',
-    'Upcoming NFOs',
-    'Insurance',
-    'US Stocks',
+  Products: [
+    ['Demat Account', '/products/demat-account'],
+    ['Mutual Funds', '/products/mutual-funds'],
+    ['IPO', '/products/ipo'],
+    ['Pro Insights', '/products/pro-insights'],
+    ['MTF', '/products/mtf'],
+    ['Corporate Bonds', '/products/corporate-bonds'],
   ],
-  Calculators: [
-    'SIP Calculator',
-    'Lumpsum Calculator',
-    'CAGR Calculator',
-    'FD Calculator',
-    'RD Calculator',
-    'Income Tax Calculator',
-    'EMI Calculator',
-    'Margin Calculator',
+  'Insurance & Loans': [
+    ['Life Insurance', '/products/insurance/life'],
+    ['Term Insurance', '/products/insurance/term'],
+    ['Health Insurance', '/products/insurance/health'],
+    ['Motor Insurance', '/products/insurance/motor'],
+    ['Personal Loan', '/products/loans/personal'],
+    ['Home Loan', '/products/loans/home'],
+    ['Car Loan', '/products/loans/car'],
   ],
-  'Knowledge Center': [
-    'Mutual Funds Guide',
-    'Demat Account',
-    'How to Invest',
-    'Intraday Trading',
-    'Share Market',
-    'IPO Guide',
-    'Financial Planning',
-    'Tax Planning',
+  Learn: [
+    ['Blog & Guides', '/blog'],
+    ['All Calculators', '/calculators'],
+    ['SIP Calculator', '/calculators/sip'],
+    ['EMI Calculator', '/calculators/emi'],
+    ['Explore Mutual Funds', '/mutual-funds'],
+    ['Market News', '/news'],
+  ],
+  Company: [
+    ['About Us', '/about'],
+    ['Pricing', '/pricing'],
+    ['News', '/news'],
+    ['Gallery', '/gallery'],
+    ['Contact Us', '/about#contact'],
+    ['Open Account', '/open-account'],
   ],
 };
 
 const socials = [
-  { icon: FaTwitter, href: '#', label: 'Twitter' },
-  { icon: FaLinkedinIn, href: '#', label: 'LinkedIn' },
-  { icon: FaInstagram, href: '#', label: 'Instagram' },
-  { icon: FaYoutube, href: '#', label: 'YouTube' },
+  { icon: FaFacebookF, label: 'Facebook' },
+  { icon: FaInstagram, label: 'Instagram' },
+  { icon: FaLinkedinIn, label: 'LinkedIn' },
+  { icon: FaYoutube, label: 'YouTube' },
+  { icon: FaXTwitter, label: 'X' },
 ];
 
 export default function Footer() {
   return (
     <motion.footer
-      className="pt-10 sm:pt-14 pb-5 sm:pb-6 text-slate-400"
-      style={{
-        backgroundColor: '#0f172a',
-        backgroundImage: 'radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)',
-        backgroundSize: '24px 24px',
-      }}
+      className="relative overflow-hidden bg-navy-deep pb-6 pt-14 text-slate-400"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={staggerContainer}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Row — Logo + Social */}
-        <motion.div variants={fadeInUp} className="mb-8 sm:mb-10">
-          <div className="max-w-xs">
-            <div className="flex items-center gap-1 mb-2 sm:mb-3">
-              <img 
-                src={logo} 
-                alt="Guardian Enterprises Logo" 
-                className="h-10 sm:h-16 w-auto object-contain mix-blend-screen invert hue-rotate-180 brightness-125" 
-              />
+      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-700/25 blur-3xl" />
+      <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <motion.div variants={fadeInUp} className="lg:col-span-4">
+            <img src={logoWhite} alt="Guardian Enterprises" className="w-44" />
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">
+              Your trusted partner for investments, insurance, loans and wealth management — guarding your wealth, infinitely.
+            </p>
+            <div className="mt-5 space-y-2 text-sm">
+              <p className="flex items-center gap-2"><FiPhone className="text-brand-300" /> +91 XXXXX XXXXX</p>
+              <p className="flex items-center gap-2"><FiMail className="text-brand-300" /> support@guardianenterprises.in</p>
             </div>
-            <p className="text-orange-400 text-[10px] sm:text-xs font-semibold mb-2 sm:mb-3">
-              Growth • Trust • Vision
-            </p>
-            <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4">
-              Your trusted partner for mutual fund investments, financial
-              planning, and wealth management. SEBI registered, AMFI certified.
-            </p>
-            <div className="flex gap-2">
-              {socials.map(({ icon: Icon, href, label }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-700 hover:bg-orange-500 flex items-center justify-center text-white transition-all duration-300"
-                  aria-label={label}
-                >
+            <div className="mt-5 flex gap-2">
+              {socials.map(({ icon: Icon, label }) => (
+                <a key={label} href="#" aria-label={label} className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/5 text-white ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:bg-brand-500 hover:ring-brand-500">
                   <Icon size={14} />
                 </a>
               ))}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Link Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10">
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <motion.div variants={fadeInUp} key={title}>
-              <h4 className="text-white font-heading font-bold text-xs sm:text-sm mb-3 sm:mb-4 uppercase tracking-wider">
-                {title}
-              </h4>
-              <ul className="space-y-0.5 sm:space-y-1">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-slate-400 text-xs sm:text-sm hover:text-orange-400 transition-colors block py-0.5 sm:py-1"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-5 lg:col-span-8">
+            {Object.entries(footerLinks).map(([title, links]) => (
+              <motion.div variants={fadeInUp} key={title}>
+                <h4 className="mb-4 font-heading text-sm font-bold text-white">{title}</h4>
+                <ul className="space-y-2">
+                  {links.map(([label, to]) => (
+                    <li key={label}>
+                      <Link to={to} className="text-sm text-slate-400 transition-colors hover:text-white">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        {/* Divider */}
-        <motion.div variants={fadeInUp} className="border-t border-slate-700 pt-4 sm:pt-5">
-          <p className="flex items-start sm:items-center justify-center gap-1.5 text-center text-[10px] sm:text-xs text-slate-500 mb-3 sm:mb-4 max-w-3xl mx-auto leading-relaxed">
-            <FiAlertTriangle className="text-orange-400/70 shrink-0 mt-0.5 sm:mt-0" /> Investments in mutual
-            funds are subject to market risks. Please read all scheme-related
-            documents carefully before investing. Past performance is not
-            indicative of future returns.
+        <motion.div variants={fadeInUp} className="mt-12 border-t border-white/10 pt-6">
+          <p className="mx-auto mb-4 flex max-w-4xl items-start justify-center gap-2 text-center text-[11px] leading-relaxed text-slate-500">
+            <FiAlertTriangle className="mt-0.5 shrink-0 text-amber-400/70" />
+            Investments in securities market are subject to market risks; read all the related documents carefully before investing.
+            Mutual fund investments are subject to market risks. Past performance is not indicative of future returns.
+            Insurance is the subject matter of solicitation. Loans are subject to lender approval.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-slate-500 mb-2">
-            <p>© 2025 Guardian Enterprises. All Rights Reserved.</p>
-            <p>AMFI Registered · ARN-XXXXXX · SEBI RIA Reg.</p>
+          <div className="flex flex-col items-center justify-between gap-2 text-[11px] text-slate-500 sm:flex-row">
+            <p>© {new Date().getFullYear()} Guardian Enterprises. All rights reserved.</p>
+            <p>AMFI Registered Mutual Fund Distributor · ARN-XXXXXX</p>
           </div>
-          <p className="text-center text-[10px] sm:text-xs text-slate-500/70">
+          <p className="mt-2 text-center text-[11px] text-slate-600">
             This website is developed by <span className="font-semibold text-slate-400">AFFOBE</span>
           </p>
         </motion.div>

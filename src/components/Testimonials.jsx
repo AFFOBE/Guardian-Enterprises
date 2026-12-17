@@ -36,7 +36,7 @@ const testimonials = [
     reviews: 'Local Guide · 112 reviews',
     time: '3 months ago',
     text: 'Started with just ₹2,000/month SIP. Portfolio is now ₹2.1 lakhs in 5 years. Great compounding benefits!',
-    color: 'bg-orange-500',
+    color: 'bg-brand-500',
   },
   {
     initials: 'VR',
@@ -220,7 +220,7 @@ export default function Testimonials() {
               key={i}
               onClick={() => setCurrent(i)}
               className={`h-2.5 rounded-full transition-all duration-300 ${
-                i === current ? 'bg-orange-500 w-6' : 'bg-slate-200 hover:bg-slate-300 w-2.5'
+                i === current ? 'bg-brand-500 w-6' : 'bg-slate-200 hover:bg-slate-300 w-2.5'
               }`}
               aria-label={`Go to testimonial ${i + 1}`}
             />

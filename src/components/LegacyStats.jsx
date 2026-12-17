@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 import { staggerContainer, fadeInLeft, fadeInRight, hoverScale } from '../utils/animations';
 
 const stats = [
-  { icon: FiShield, iconColor: 'text-orange-400', bgCard: 'bg-slate-800', number: 15, suffix: '+', label: 'Years of Trust' },
-  { icon: FiStar, iconColor: 'text-yellow-400', bgCard: 'bg-slate-800', number: 10000, suffix: '+', label: 'Happy Investors' },
-  { icon: FiUsers, iconColor: 'text-green-400', bgCard: 'bg-slate-800', number: 500, suffix: '+', label: 'Authorised Partners' },
-  { icon: FiSmartphone, iconColor: 'text-blue-400', bgCard: 'bg-slate-800', number: 1, suffix: ' Lakh+', label: 'App Downloads' },
+  { icon: FiShield, iconColor: 'text-brand-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 15, suffix: '+', label: 'Years of Trust' },
+  { icon: FiStar, iconColor: 'text-yellow-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 10000, suffix: '+', label: 'Happy Investors' },
+  { icon: FiUsers, iconColor: 'text-green-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 500, suffix: '+', label: 'Authorised Partners' },
+  { icon: FiSmartphone, iconColor: 'text-blue-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 1, suffix: ' Lakh+', label: 'App Downloads' },
 ];
 
 function AnimatedNumber({ target, suffix, triggered }) {
@@ -50,7 +50,7 @@ export default function LegacyStats() {
 
   return (
     <motion.section
-      className="py-10 sm:py-12 md:py-16 bg-slate-900 border-y border-slate-800"
+      className="py-10 sm:py-12 md:py-16 navy-gradient-bg border-y border-brand-900"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
@@ -64,9 +64,9 @@ export default function LegacyStats() {
           <motion.div variants={fadeInLeft} className="lg:col-span-5 text-center lg:text-left">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-5">
               LEGACY OF <br className="hidden lg:block" />
-              <span className="text-orange-500">COMMITTED EXCELLENCE</span>
+              <span className="silver-text">COMMITTED EXCELLENCE</span>
             </h2>
-            <div className="w-16 h-1 bg-orange-500 rounded-full mx-auto lg:mx-0 mb-6" />
+            <div className="w-16 h-1 bg-brand-400 rounded-full mx-auto lg:mx-0 mb-6" />
             <p className="text-slate-400 text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed">
               Serving thousands of happy investors for over a decade. We combine deep market expertise with unwavering integrity to build your wealth.
             </p>

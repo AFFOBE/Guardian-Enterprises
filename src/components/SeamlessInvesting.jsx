@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { MdPercent, MdBarChart, MdAccessTime } from 'react-icons/md';
 import { FiCheckCircle, FiBarChart2, FiClock, FiSettings } from 'react-icons/fi';
-import { motion, AnimatePresence } from 'framer-motion';
-import { fadeInUp, staggerContainer, fadeInLeft, fadeInRight } from '../utils/animations';
+import { motion } from 'framer-motion';
+import { staggerContainer, fadeInLeft, fadeInRight } from '../utils/animations';
 
 const features = [
   {
@@ -34,7 +34,7 @@ const features = [
     phone: {
       header: 'Account Overview',
       chart: [50, 60, 55, 70, 65, 78, 82, 88],
-      badge: <span className="flex items-center gap-1">24/7 Access <FiClock className="text-orange-500" /></span>,
+      badge: <span className="flex items-center gap-1">24/7 Access <FiClock className="text-brand-500" /></span>,
       badgeSub: 'Anytime, Anywhere',
     },
   },
@@ -57,10 +57,10 @@ export default function SeamlessInvesting() {
           {/* Left — Phone Mockup */}
           <motion.div variants={fadeInLeft} className="relative flex justify-center order-2 lg:order-1">
             {/* Outer iPhone Frame */}
-            <div className="w-[220px] sm:w-[260px] md:w-[280px] h-[460px] sm:h-[540px] md:h-[580px] bg-gray-900 rounded-[2.5rem] p-1.5 sm:p-2 shadow-2xl relative border border-gray-700/50">
+            <div className="w-[220px] sm:w-[260px] md:w-[280px] h-[460px] sm:h-[540px] md:h-[580px] bg-navy-deep rounded-[2.5rem] p-1.5 sm:p-2 shadow-2xl relative border border-gray-700/50">
               
               {/* Inner Screen */}
-              <div className="w-full h-full bg-slate-900 rounded-[2.25rem] overflow-hidden relative border border-gray-800 pb-6">
+              <div className="w-full h-full bg-navy rounded-[2.25rem] overflow-hidden relative border border-gray-800 pb-6">
                 
                 {/* Dynamic Island / Notch */}
                 <div className="absolute top-0 inset-x-0 h-6 flex justify-center z-20">
@@ -95,8 +95,8 @@ export default function SeamlessInvesting() {
                 <div className="p-3 sm:p-4 pt-1">
                   <div className="flex items-center justify-between mb-3">
                     <p className="text-white text-xs sm:text-sm font-semibold">{currentPhone.header}</p>
-                    <div className="w-6 h-6 rounded-full bg-orange-500/20 flex items-center justify-center">
-                      <FiSettings className="text-orange-400 text-xs" />
+                    <div className="w-6 h-6 rounded-full bg-brand-500/20 flex items-center justify-center">
+                      <FiSettings className="text-brand-400 text-xs" />
                     </div>
                   </div>
 
@@ -115,7 +115,7 @@ export default function SeamlessInvesting() {
                         className="flex-1 rounded-t transition-all duration-500"
                         style={{
                           height: `${h}%`,
-                          backgroundColor: i >= 5 ? '#F97316' : '#16A34A',
+                          backgroundColor: i >= 5 ? '#3355D1' : '#16A34A',
                         }}
                       />
                     ))}
@@ -170,14 +170,14 @@ export default function SeamlessInvesting() {
                     onClick={() => setActive(i)}
                     className={`rounded-xl p-3 sm:p-4 cursor-pointer transition-all duration-300 border-l-4 ${
                       isActive
-                        ? 'border-l-orange-500 bg-orange-50 shadow-sm'
+                        ? 'border-l-brand-500 bg-brand-50 shadow-sm'
                         : 'border-l-transparent bg-white hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-start gap-3">
                       <div
                         className={`p-2 rounded-lg shrink-0 ${
-                          isActive ? 'bg-orange-500 text-white' : 'bg-slate-100 text-slate-500'
+                          isActive ? 'bg-brand-500 text-white' : 'bg-slate-100 text-slate-500'
                         }`}
                       >
                         <Icon size={20} />
