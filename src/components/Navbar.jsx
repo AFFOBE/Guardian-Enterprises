@@ -3,9 +3,9 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { FiSearch, FiMenu, FiX, FiChevronDown, FiChevronRight, FiArrowRight } from 'react-icons/fi';
 import BrandLogo from './BrandLogo';
-import CompanyLogo from './CompanyLogo';
 import { mainMenu, tradeInvest, products } from '../data/nav';
 import { searchIndex } from '../data/search';
+import { leadUrl } from '../services/leads';
 
 const panelAnim = {
   initial: { opacity: 0, y: 10, scale: 0.98 },
@@ -121,16 +121,14 @@ function MegaPanel({ close }) {
   );
 }
 
-/* ───── Products cascading menu (up to 3 levels) ───── */
+/* ───── Products cascading menu (2 levels) ───── */
 function CascadePanel({ close }) {
   const [l1, setL1] = useState(null);
-  const [l2, setL2] = useState(null);
   const level1 = products;
   const level2 = l1 !== null ? level1[l1].children : null;
-  const level3 = level2 && l2 !== null ? level2[l2]?.children : null;
 
   return (
-    <div className="flex p-3" onMouseLeave={() => { setL1(null); setL2(null); }}>
+    <div className="flex p-3" onMouseLeave={() => setL1(null)}>
       <div className="w-[300px] space-y-0.5">
         {level1.map((it, i) => (
           <MenuRow
@@ -139,7 +137,7 @@ function CascadePanel({ close }) {
             onClick={close}
             active={l1 === i && !!it.children}
             hasChildren={!!it.children}
-            onHover={() => { setL1(it.children ? i : null); setL2(null); }}
+            onHover={() => setL1(it.children ? i : null)}
           />
         ))}
       </div>
@@ -154,42 +152,13 @@ function CascadePanel({ close }) {
             className="ml-2 w-[250px] space-y-0.5 border-l border-slate-100 pl-2"
           >
             <p className="px-3 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">{level1[l1].label}</p>
-            {level2.map((it, j) => (
+            {level2.map((it) => (
               <MenuRow
                 key={it.label}
                 item={it}
                 compact
                 onClick={close}
-                active={l2 === j && !!it.children}
-                hasChildren={!!it.children}
-                onHover={() => setL2(it.children ? j : null)}
               />
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {level3 && (
-          <motion.div
-            key={`l3-${l1}-${l2}`}
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -8 }}
-            transition={{ duration: 0.18 }}
-            className="ml-2 w-[260px] border-l border-slate-100 pl-2"
-          >
-            <p className="px-3 pb-1 pt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Our partners</p>
-            {level3.map((it) => (
-              <Link
-                key={it.label}
-                to={it.to}
-                onClick={close}
-                className="group/p flex items-center gap-2.5 rounded-lg px-2.5 py-[6px] text-[13.5px] font-medium text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-600"
-              >
-                {it.logo && <CompanyLogo id={it.logo} name={it.label} size="sm" className="!h-7 !w-7 !rounded-md !p-0.5" />}
-                <span className="flex-1">{it.label}</span>
-                <FiArrowRight className="-translate-x-2 text-brand-500 opacity-0 transition-all duration-300 group-hover/p:translate-x-0 group-hover/p:opacity-100" />
-              </Link>
             ))}
           </motion.div>
         )}
@@ -389,7 +358,6 @@ export default function Navbar() {
     if (m.key === 'news') return p.startsWith('/news');
     if (m.key === 'about') return p.startsWith('/about');
     if (m.key === 'learn') return p.startsWith('/blog') || p.startsWith('/calculators');
-    if (m.key === 'products' && p.startsWith('/mutual-funds')) return true;
     return m.to && p.startsWith(m.to);
   };
 
@@ -467,7 +435,7 @@ export default function Navbar() {
             <SearchBox className="hidden w-64 2xl:block" />
             <SearchToggle />
             <Link
-              to="/open-account"
+              to={leadUrl('demat-account')}
               className="btn-shine whitespace-nowrap rounded-md bg-brand-500 px-4 py-2.5 text-[15px] font-semibold text-white shadow-sm xl:px-5 transition-all duration-200 hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30"
             >
               Open Demat Account
@@ -520,7 +488,7 @@ export default function Navbar() {
                 <Link to="/gallery" className="block py-2.5 text-[14px] font-medium text-slate-700">Gallery</Link>
               </div>
               <div className="border-t border-slate-100 p-4">
-                <Link to="/open-account" className="block rounded-md bg-brand-500 py-3 text-center text-sm font-semibold text-white">
+                <Link to={leadUrl('demat-account')} className="block rounded-md bg-brand-500 py-3 text-center text-sm font-semibold text-white">
                   Open Demat Account
                 </Link>
               </div>

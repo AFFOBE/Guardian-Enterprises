@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiCheck } from 'react-icons/fi';
-import { Section, SectionHeading, InfoTable, FAQ, CTABanner, Container, Breadcrumbs } from '../components/ui/Blocks';
+import { Section, SectionHeading, InfoTable, CTABanner, Container, Breadcrumbs } from '../components/ui/Blocks';
 import { fade, stagger } from '../components/ui/motion';
 
 const headline = [
@@ -124,14 +124,6 @@ export default function Pricing() {
         <p className="mt-4 text-[11px] text-slate-400">Statutory charges are levied by the exchanges and government and may change. Final charges are shown in your contract note.</p>
       </Section>
 
-      <Section className="bg-white">
-        <SectionHeading eyebrow="FAQs" title="Pricing questions" />
-        <FAQ items={[
-          { q: 'Are there any hidden charges?', a: 'No. All brokerage, statutory and depository charges are listed on this page and in your contract notes.' },
-          { q: 'Why is delivery brokerage zero?', a: 'We want to encourage long-term investing. You only pay statutory charges like STT and stamp duty on delivery trades.' },
-          { q: 'Is there a charge for mutual funds?', a: 'No. We offer direct plans with zero commission and no transaction fee.' },
-        ]} />
-      </Section>
       <CTABanner />
     </>
   );

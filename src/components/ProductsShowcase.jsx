@@ -9,8 +9,8 @@ import { fade } from './ui/motion';
 
 const tabs = [
   { k: 'Stocks', icon: TbChartCandle, visual: 'trade', to: '/trade/stocks', title: 'Invest in stocks with ₹0 delivery brokerage', pts: ['5,000+ stocks on NSE & BSE', 'Advanced charts & research', 'Stock SIPs and GTT orders'] },
-  { k: 'Mutual Funds', icon: TbChartPie, visual: 'mf', to: '/mutual-funds', title: 'Direct mutual funds with ₹0 commission', pts: ['5,000+ funds from 40+ AMCs', 'SIP from just ₹100', 'Free portfolio review'] },
-  { k: 'IPO', icon: TbRocket, visual: 'ipo', to: '/products/ipo', title: 'Apply for IPOs in 2 clicks with UPI', pts: ['Mainboard & SME IPOs', 'Pre-apply before opening', 'Live subscription status'] },
+  { k: 'Mutual Funds', icon: TbChartPie, visual: 'mf', to: '/products/mutual-funds', title: 'Direct mutual funds with ₹0 commission', pts: ['5,000+ funds from 40+ AMCs', 'SIP from just ₹100', 'Free portfolio review'] },
+  { k: 'IPO', icon: TbRocket, visual: 'ipo', to: '/products/ipo', title: 'Apply for IPOs in 2 clicks with UPI', pts: ['Mainboard & SME IPOs', 'Pre-apply before opening', 'Current & upcoming IPO dates'] },
   { k: 'Insurance', icon: TbShieldCheck, visual: 'shield', to: '/products/insurance', title: 'Protect what matters with the right cover', pts: ['Life, term, health, motor & more', '25+ trusted insurers', 'Lifetime claim support'] },
   { k: 'Loans', icon: TbReportMoney, visual: 'loan', to: '/products/loans', title: 'Loans at the lowest rates, approved fast', pts: ['Personal, home, car & business', '30+ banks & NBFCs', 'Disbursal in 24 hours'] },
   { k: 'Bonds', icon: TbCertificate, visual: 'bonds', to: '/products/corporate-bonds', title: 'Fixed income up to 12% with bonds', pts: ['Rated corporate & PSU bonds', 'Monthly interest options', 'Start from ₹10,000'] },

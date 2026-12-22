@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation, Link } from 'react-router-dom';
+import { Routes, Route, useLocation, useParams, Link, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import MarketTicker from './components/MarketTicker';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import { TradeRoute, ProductRoute, InsuranceRoute, InsurerRoute, LoanRoute } from './pages/ProductPage';
+import { TradeRoute, ProductRoute, InsuranceRoute, LoanRoute } from './pages/ProductPage';
 import { InsuranceHub, LoansHub } from './pages/Hubs';
 import MTF from './pages/MTF';
 import { IPOHub, IPODetail, AllotmentStatus } from './pages/IPO';
@@ -15,8 +15,9 @@ import Gallery from './pages/Gallery';
 import News, { NewsArticle } from './pages/News';
 import { BlogHub, BlogPost } from './pages/Blog';
 import { CalculatorsHub, CalculatorPage } from './pages/Calculators';
-import { FundsExplore, FundDetail } from './pages/Funds';
-import OpenAccount from './pages/OpenAccount';
+import MutualFunds from './pages/Funds';
+import LeadPage from './pages/LeadPage';
+import { LEAD_PATH, leadUrl, rememberPage } from './services/leads';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -30,7 +31,16 @@ function ScrollManager() {
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
+  useEffect(() => {
+    if (pathname !== LEAD_PATH) rememberPage(pathname);
+  }, [pathname]);
   return null;
+}
+
+/** Partner pages were removed; old links open the insurance category. */
+function OldInsurerLink() {
+  const { slug } = useParams();
+  return <Navigate to={`/products/insurance/${slug}`} replace />;
 }
 
 function NotFound() {
@@ -54,7 +64,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/trade/:slug" element={<TradeRoute />} />
           <Route path="/products/insurance" element={<InsuranceHub />} />
-          <Route path="/products/insurance/:slug/:provider" element={<InsurerRoute />} />
+          <Route path="/products/insurance/:slug/:provider" element={<OldInsurerLink />} />
           <Route path="/products/insurance/:slug" element={<InsuranceRoute />} />
           <Route path="/products/loans" element={<LoansHub />} />
           <Route path="/products/loans/:slug" element={<LoanRoute />} />
@@ -64,6 +74,7 @@ function App() {
           <Route path="/products/ipo/:view" element={<IPOHub />} />
           <Route path="/products/mtf" element={<MTF />} />
           <Route path="/products/corporate-bonds" element={<CorporateBonds />} />
+          <Route path="/products/mutual-funds" element={<MutualFunds />} />
           <Route path="/products/:slug" element={<ProductRoute />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/about" element={<About />} />
@@ -76,11 +87,9 @@ function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/calculators" element={<CalculatorsHub />} />
           <Route path="/calculators/:slug" element={<CalculatorPage />} />
-          <Route path="/mutual-funds" element={<FundsExplore />} />
-          <Route path="/mutual-funds/category/:category" element={<FundsExplore />} />
-          <Route path="/mutual-funds/amc/:amc" element={<FundsExplore />} />
-          <Route path="/mutual-funds/fund/:slug" element={<FundDetail />} />
-          <Route path="/open-account" element={<OpenAccount />} />
+          <Route path="/mutual-funds/*" element={<Navigate to="/products/mutual-funds" replace />} />
+          <Route path={LEAD_PATH} element={<LeadPage />} />
+          <Route path="/open-account" element={<Navigate to={leadUrl('demat-account')} replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -2,45 +2,12 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, hoverScale, buttonHover } from '../utils/animations';
+import { homeFunds } from '../data/homeFunds';
+import { leadUrl } from '../services/leads';
 
 const MotionLink = motion.create(Link);
 
 const tabs = ['Equity', 'Debt', 'Hybrid', 'ELSS'];
-
-const fundsData = {
-  Equity: [
-    { abbr: 'QU', name: 'Quant Small Cap Fund', house: 'Quant MF', color: 'bg-violet-500', y1: '+38%', y3: '+32%', y5: '+29%', risk: 'High' },
-    { abbr: 'MA', name: 'Mirae Asset Large Cap', house: 'Mirae Asset', color: 'bg-blue-500', y1: '+18%', y3: '+16%', y5: '+17%', risk: 'Moderate' },
-    { abbr: 'PP', name: 'Parag Parikh Flexi Cap', house: 'PPFAS', color: 'bg-green-500', y1: '+22%', y3: '+20%', y5: '+21%', risk: 'Moderate' },
-    { abbr: 'HD', name: 'HDFC Mid-Cap Opp', house: 'HDFC MF', color: 'bg-brand-500', y1: '+28%', y3: '+24%', y5: '+22%', risk: 'High' },
-    { abbr: 'SB', name: 'SBI Bluechip Fund', house: 'SBI MF', color: 'bg-teal-500', y1: '+17%', y3: '+15%', y5: '+15%', risk: 'Low' },
-    { abbr: 'AX', name: 'Axis Long Term Equity', house: 'Axis MF', color: 'bg-pink-500', y1: '+19%', y3: '+17%', y5: '+18%', risk: 'Moderate' },
-  ],
-  Debt: [
-    { abbr: 'HB', name: 'HDFC Bond Fund', house: 'HDFC MF', color: 'bg-blue-500', y1: '+8%', y3: '+7%', y5: '+7.5%', risk: 'Low' },
-    { abbr: 'IG', name: 'ICICI Gilt Fund', house: 'ICICI Pru', color: 'bg-brand-500', y1: '+9%', y3: '+8%', y5: '+8%', risk: 'Low' },
-    { abbr: 'AD', name: 'Axis Dynamic Bond', house: 'Axis MF', color: 'bg-purple-500', y1: '+7.5%', y3: '+7%', y5: '+7.2%', risk: 'Low' },
-    { abbr: 'SU', name: 'SBI Magnum UST', house: 'SBI MF', color: 'bg-teal-500', y1: '+6.5%', y3: '+6%', y5: '+6.5%', risk: 'Low' },
-    { abbr: 'KS', name: 'Kotak Savings Fund', house: 'Kotak MF', color: 'bg-green-500', y1: '+6%', y3: '+5.8%', y5: '+6%', risk: 'Low' },
-    { abbr: 'AF', name: 'Aditya Birla Float', house: 'ABSL', color: 'bg-red-500', y1: '+6.8%', y3: '+6.5%', y5: '+6.7%', risk: 'Low' },
-  ],
-  Hybrid: [
-    { abbr: 'IB', name: 'ICICI Balanced Adv', house: 'ICICI Pru', color: 'bg-blue-500', y1: '+14%', y3: '+13%', y5: '+14%', risk: 'Moderate' },
-    { abbr: 'HH', name: 'HDFC Hybrid Equity', house: 'HDFC MF', color: 'bg-brand-500', y1: '+15%', y3: '+12%', y5: '+13%', risk: 'Moderate' },
-    { abbr: 'SA', name: 'SBI Equity Hybrid', house: 'SBI MF', color: 'bg-teal-500', y1: '+13%', y3: '+12%', y5: '+12.5%', risk: 'Moderate' },
-    { abbr: 'KH', name: 'Kotak Equity Hybrid', house: 'Kotak MF', color: 'bg-green-500', y1: '+12%', y3: '+11%', y5: '+12%', risk: 'Moderate' },
-    { abbr: 'CA', name: 'Canara Robeco Eq Hyb', house: 'Canara Rob', color: 'bg-purple-500', y1: '+14.5%', y3: '+13%', y5: '+13.5%', risk: 'Moderate' },
-    { abbr: 'MS', name: 'Mirae Asset Hybrid', house: 'Mirae Asset', color: 'bg-pink-500', y1: '+13%', y3: '+12%', y5: '+12.5%', risk: 'Moderate' },
-  ],
-  ELSS: [
-    { abbr: 'QE', name: 'Quant ELSS Tax Saver', house: 'Quant MF', color: 'bg-violet-500', y1: '+30%', y3: '+28%', y5: '+26%', risk: 'High' },
-    { abbr: 'ME', name: 'Mirae Asset ELSS', house: 'Mirae Asset', color: 'bg-blue-500', y1: '+20%', y3: '+18%', y5: '+19%', risk: 'Moderate' },
-    { abbr: 'AE', name: 'Axis ELSS Tax Saver', house: 'Axis MF', color: 'bg-pink-500', y1: '+16%', y3: '+14%', y5: '+15%', risk: 'Moderate' },
-    { abbr: 'SE', name: 'SBI Long Term Equity', house: 'SBI MF', color: 'bg-teal-500', y1: '+18%', y3: '+16%', y5: '+17%', risk: 'Moderate' },
-    { abbr: 'DE', name: 'DSP ELSS Tax Saver', house: 'DSP MF', color: 'bg-green-500', y1: '+17%', y3: '+15%', y5: '+16%', risk: 'Moderate' },
-    { abbr: 'KE', name: 'Kotak ELSS Tax Saver', house: 'Kotak MF', color: 'bg-brand-500', y1: '+15%', y3: '+14%', y5: '+15%', risk: 'Moderate' },
-  ],
-};
 
 const riskColors = {
   Low: 'bg-green-100 text-green-700',
@@ -50,7 +17,7 @@ const riskColors = {
 
 export default function TopFunds() {
   const [activeTab, setActiveTab] = useState('Equity');
-  const funds = fundsData[activeTab];
+  const funds = homeFunds[activeTab];
 
   return (
     <motion.section 
@@ -142,7 +109,7 @@ export default function TopFunds() {
                       {fund.risk} Risk
                     </span>
                     <MotionLink
-                      to="/mutual-funds"
+                      to={leadUrl('mutual-funds', fund.slug)}
                       variants={buttonHover}
                       whileHover="hover"
                       whileTap="tap"

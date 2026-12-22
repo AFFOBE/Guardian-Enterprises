@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiSearch, FiArrowRight } from 'react-icons/fi';
 import { TbGauge, TbCalendarStats, TbCoins, TbShieldCheck, TbChartLine, TbArrowsShuffle } from 'react-icons/tb';
-import { PageHero, Section, SectionHeading, FeatureGrid, Steps, FAQ, CTABanner, InfoTable } from '../components/ui/Blocks';
+import { PageHero, Section, SectionHeading, FeatureGrid, Steps, CTABanner, InfoTable } from '../components/ui/Blocks';
 import { fade } from '../components/ui/motion';
 import CompanyLogo from '../components/CompanyLogo';
-import { mtfStocks, mtfRates } from '../data/markets';
+import { leadUrl } from '../services/leads';
+import { mtfStocks, mtfRatesDefault } from '../data/markets';
+import { useContent } from '../services/content';
+import { hubHeroStats } from '../data/heroStats';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const DAILY = 0.00039; // 0.039% per day
@@ -153,6 +156,7 @@ function Example() {
 }
 
 export default function MTF() {
+  const mtfRates = useContent('data.mtfRates', mtfRatesDefault);
   return (
     <>
       <PageHero
@@ -164,7 +168,8 @@ export default function MTF() {
         bullets={['Up to 4x buying power', 'Interest from 0.039% per day', 'Hold positions without time limit', 'Pledge shares as collateral']}
         visual="mtf"
         ctaLabel="Activate MTF"
-        stats={[{ v: '4x', l: 'Max leverage' }, { v: '0.039%', l: 'Interest per day' }, { v: '1,400+', l: 'Eligible stocks' }]}
+        lead={{ from: 'mtf' }}
+        stats={hubHeroStats['/products/mtf']}
       />
 
       <Section className="!py-10 bg-white">
@@ -231,7 +236,7 @@ export default function MTF() {
         <SectionHeading eyebrow="Eligible stocks" title="Stocks available under MTF" sub="Leverage varies by stock based on exchange VaR margin." />
         <StockList />
         <motion.div variants={fade} className="mt-6 text-center">
-          <Link to="/open-account" className="inline-flex items-center gap-2 text-sm font-semibold text-brand-500">See all 1,400+ stocks in the app <FiArrowRight /></Link>
+          <Link to={leadUrl('mtf')} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-500">See all 1,400+ stocks in the app <FiArrowRight /></Link>
         </motion.div>
       </Section>
 
@@ -245,17 +250,7 @@ export default function MTF() {
         ]} />
       </Section>
 
-      <Section className="bg-[#F6F8FC]">
-        <SectionHeading eyebrow="FAQs" title="Frequently asked questions" />
-        <FAQ items={[
-          { q: 'What happens if I do not pledge the shares?', a: 'If the pledge is not authorised by T+1, the funded position may be squared off as per exchange rules.' },
-          { q: 'Is there a margin call in MTF?', a: 'Yes. If the stock price falls and your margin drops below the required level, you must add funds or collateral; otherwise positions may be squared off.' },
-          { q: 'How is interest charged?', a: 'Interest is charged daily on the funded amount, including weekends and holidays, and debited monthly from your ledger.' },
-          { q: 'Is MTF risky?', a: 'Leverage magnifies both gains and losses. Use MTF only on quality stocks and keep a buffer margin.' },
-        ]} />
-      </Section>
-
-      <CTABanner title="Unlock 4x buying power today" sub="Activate MTF in under 2 minutes with Aadhaar e-sign." label="Activate MTF" />
+      <CTABanner title="Unlock 4x buying power today" sub="Activate MTF in under 2 minutes with Aadhaar e-sign." label="Activate MTF" to={leadUrl('mtf')} />
     </>
   );
 }

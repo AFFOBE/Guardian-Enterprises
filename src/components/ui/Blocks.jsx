@@ -1,9 +1,13 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiChevronDown, FiChevronRight, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { FiChevronRight, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
 import HeroVisual from './Visuals';
 import { fade, stagger } from './motion';
+import LeadFields from '../LeadFields';
+import useLeadForm from '../useLeadForm';
+import { leadUrl } from '../../services/leads';
+import { useContent } from '../../services/content';
+import { heroKey, heroStatsLayout } from '../../data/heroStats';
 import infinity from '../../assets/brand/infinity.png';
 import infinityDark from '../../assets/brand/infinity-dark.png';
 
@@ -44,33 +48,33 @@ export function Section({ children, className = '', id }) {
   );
 }
 
-export function MobileCTA({ label = 'Open Demat Account', className = '' }) {
-  const [num, setNum] = useState('');
+/** Name + mobile form used in every hero. Saves the lead, then opens the form page with a thank-you. */
+export function LeadCTA({ from = 'demat-account', item, label = 'Open Demat Account', dark }) {
+  const form = useLeadForm();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (await form.submit({ from, item, page: pathname })) {
+      navigate(leadUrl(from, item), { state: { sentTo: { name: form.name.trim(), mobile: form.mobile } } });
+    }
+  };
   return (
-    <form
-      onSubmit={(e) => { e.preventDefault(); navigate(`/open-account?mobile=${num}`); }}
-      className={`flex max-w-lg flex-col gap-2 sm:flex-row sm:gap-0 ${className}`}
-    >
-      <div className="flex flex-1 overflow-hidden rounded-md border border-slate-300 bg-white focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10 sm:rounded-r-none">
-        <span className="flex items-center border-r border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-500">+91</span>
-        <input
-          value={num}
-          onChange={(e) => setNum(e.target.value.replace(/\D/g, '').slice(0, 10))}
-          type="tel"
-          inputMode="numeric"
-          placeholder="Enter mobile number"
-          className="w-full px-4 py-3 text-sm outline-none sm:text-base"
-        />
-      </div>
-      <button className="btn-shine whitespace-nowrap rounded-md bg-brand-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30 sm:rounded-l-none sm:text-base">
+    <form onSubmit={onSubmit} noValidate className="max-w-xl">
+      <LeadFields name={form.name} setName={form.setName} mobile={form.mobile} setMobile={form.setMobile} className="grid gap-2 sm:grid-cols-2" />
+      <button disabled={form.busy} className={`btn-shine mt-2 w-full whitespace-nowrap rounded-md px-6 py-3 text-sm font-semibold transition disabled:opacity-60 sm:text-base ${dark ? 'bg-white text-navy hover:bg-silver-light' : 'bg-brand-500 text-white hover:bg-brand-600 hover:shadow-lg hover:shadow-brand-500/30'}`}>
         {label}
       </button>
+      {form.error && <p className={`mt-2 text-sm ${dark ? 'text-rose-300' : 'text-rose-600'}`} role="alert">{form.error}</p>}
     </form>
   );
 }
 
-export function PageHero({ trail, eyebrow, title, highlight, sub, bullets, visual, visualProps, stats, cta = true, ctaLabel }) {
+export function PageHero({ trail, eyebrow, title, highlight, sub, bullets, visual, visualProps, stats: defaultStats, statsKey, cta = true, ctaLabel, lead }) {
+  const { pathname } = useLocation();
+  const saved = useContent(heroKey(statsKey || pathname), null);
+  const stats = defaultStats && (saved || defaultStats);
+  const layout = heroStatsLayout(stats?.length);
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#F3F6FE] via-white to-white">
       <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:radial-gradient(#DCE4FA_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
@@ -95,13 +99,13 @@ export function PageHero({ trail, eyebrow, title, highlight, sub, bullets, visua
                 ))}
               </motion.ul>
             )}
-            {cta && <motion.div variants={fade} className="mt-7"><MobileCTA label={ctaLabel} /></motion.div>}
+            {cta && <motion.div variants={fade} className="mt-7"><LeadCTA {...lead} label={ctaLabel} /></motion.div>}
             {cta && <motion.p variants={fade} className="mt-2 text-[11px] text-slate-400">By proceeding, you agree to our T&C and to receive updates on WhatsApp.</motion.p>}
             {stats && (
-              <motion.div variants={fade} className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-100 pt-6">
-                {stats.map((s) => (
-                  <div key={s.l}>
-                    <p className="font-heading text-2xl font-extrabold text-navy">{s.v}</p>
+              <motion.div variants={fade} className={`mt-8 grid gap-x-6 gap-y-4 border-t border-slate-100 pt-6 ${layout.grid}`}>
+                {stats.map((s, i) => (
+                  <div key={i} className="min-w-0">
+                    <p className={`font-heading font-extrabold text-navy ${layout.value}`}>{s.v}</p>
                     <p className="text-xs text-slate-500">{s.l}</p>
                   </div>
                 ))}
@@ -166,30 +170,7 @@ export function Steps({ steps }) {
   );
 }
 
-export function FAQ({ items }) {
-  const [open, setOpen] = useState(0);
-  return (
-    <div className="mx-auto max-w-3xl divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-100 bg-white">
-      {items.map((f, i) => (
-        <motion.div key={f.q} variants={fade}>
-          <button onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6">
-            <span className={`text-sm font-semibold sm:text-[15px] ${open === i ? 'text-brand-600' : 'text-slate-800'}`}>{f.q}</span>
-            <FiChevronDown className={`shrink-0 transition-transform duration-300 ${open === i ? 'rotate-180 text-brand-500' : 'text-slate-400'}`} />
-          </button>
-          <AnimatePresence initial={false}>
-            {open === i && (
-              <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-500 sm:px-6">{f.a}</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-export function CTABanner({ title = 'Start your investment journey today', sub = 'Open a free Demat account in 10 minutes. ₹0 account opening charges.', label = 'Open Demat Account', to = '/open-account' }) {
+export function CTABanner({ title = 'Start your investment journey today', sub = 'Open a free Demat account in 10 minutes. ₹0 account opening charges.', label = 'Open Demat Account', to = leadUrl('demat-account') }) {
   return (
     <Section className="!pt-4">
       <motion.div variants={fade} className="relative overflow-hidden rounded-3xl navy-gradient-bg px-6 py-10 sm:px-12 sm:py-12">
@@ -211,7 +192,7 @@ export function CTABanner({ title = 'Start your investment journey today', sub =
 
 export function StatsStrip({ stats }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-4 ${stats.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-4'}`}>
       {stats.map((s) => (
         <motion.div key={s.l} variants={fade} className="rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm">
           <p className="font-heading text-2xl font-extrabold text-brand-600 sm:text-3xl">{s.v}</p>

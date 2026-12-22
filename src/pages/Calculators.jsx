@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 import { Container, Breadcrumbs, Section, SectionHeading, CTABanner } from '../components/ui/Blocks';
+import { leadUrl } from '../services/leads';
 import { fade, stagger } from '../components/ui/motion';
 import { calculators, calcGroups, getCalc } from '../data/calculators';
 
@@ -147,7 +148,7 @@ function CalculatorView({ slug }) {
                       </p>
                     ))}
                   </div>
-                  <Link to="/open-account" className="btn-shine flex items-center justify-center gap-2 rounded-lg bg-brand-500 py-3 font-semibold text-white transition hover:bg-brand-600">Start investing <FiArrowRight /></Link>
+                  <Link to={leadUrl('calculators', calc.slug)} className="btn-shine flex items-center justify-center gap-2 rounded-lg bg-brand-500 py-3 font-semibold text-white transition hover:bg-brand-600">Start investing <FiArrowRight /></Link>
                 </div>
               </motion.div>
 
@@ -225,7 +226,7 @@ export function CalculatorsHub() {
           </div>
         </Section>
       ))}
-      <CTABanner title="Turn your plan into action" sub="Open a free account and start a SIP in minutes." label="Start SIP" />
+      <CTABanner title="Turn your plan into action" sub="Open a free account and start a SIP in minutes." label="Start SIP" to={leadUrl('sip')} />
     </>
   );
 }

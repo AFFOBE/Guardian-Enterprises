@@ -2,13 +2,19 @@ import { useState, useEffect } from 'react';
 import { FiShield, FiStar, FiUsers, FiSmartphone } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInLeft, fadeInRight, hoverScale } from '../utils/animations';
+import { useContent } from '../services/content';
+import { legacyDefault } from '../data/home';
 
-const stats = [
-  { icon: FiShield, iconColor: 'text-brand-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 15, suffix: '+', label: 'Years of Trust' },
-  { icon: FiStar, iconColor: 'text-yellow-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 10000, suffix: '+', label: 'Happy Investors' },
-  { icon: FiUsers, iconColor: 'text-green-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 500, suffix: '+', label: 'Authorised Partners' },
-  { icon: FiSmartphone, iconColor: 'text-blue-400', bgCard: 'bg-white/5 ring-1 ring-white/10', number: 1, suffix: ' Lakh+', label: 'App Downloads' },
+/** Icon and colour of each counter, by position. Numbers and labels come from the admin panel. */
+const looks = [
+  { icon: FiShield, iconColor: 'text-brand-400' },
+  { icon: FiStar, iconColor: 'text-yellow-400' },
+  { icon: FiUsers, iconColor: 'text-green-400' },
+  { icon: FiSmartphone, iconColor: 'text-blue-400' },
 ];
+const bgCard = 'bg-white/5 ring-1 ring-white/10';
+/** "Lakh+" is shown as " Lakh+" after the number; "+" stays as it is. */
+const spaced = (suffix = '') => (/^[A-Za-z]/.test(suffix.trim()) ? ` ${suffix.trim()}` : suffix.trim());
 
 function AnimatedNumber({ target, suffix, triggered }) {
   const [count, setCount] = useState(0);
@@ -47,6 +53,7 @@ function AnimatedNumber({ target, suffix, triggered }) {
 
 export default function LegacyStats() {
   const [triggered, setTriggered] = useState(false);
+  const stats = useContent('home.legacy', legacyDefault).map((s, i) => ({ ...looks[i % looks.length], ...s, number: Number(s.number) || 0, suffix: spaced(s.suffix) }));
 
   return (
     <motion.section
@@ -79,7 +86,7 @@ export default function LegacyStats() {
                 <motion.div 
                   key={i} 
                   whileHover="hover"
-                  className={`${stat.bgCard} rounded-xl p-4 sm:p-5 border border-slate-700/50 shadow-md group cursor-default`}
+                  className={`${bgCard} rounded-xl p-4 sm:p-5 border border-slate-700/50 shadow-md group cursor-default`}
                 >
                   <motion.div variants={hoverScale}>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 sm:mb-4 gap-2">

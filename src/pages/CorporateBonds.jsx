@@ -4,10 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   TbCertificate, TbCalendarDollar, TbShieldCheck, TbScale, TbBuildingBank, TbArrowsExchange,
 } from 'react-icons/tb';
-import { PageHero, Section, SectionHeading, FeatureGrid, Steps, FAQ, CTABanner, InfoTable } from '../components/ui/Blocks';
+import { PageHero, Section, SectionHeading, FeatureGrid, Steps, CTABanner, InfoTable } from '../components/ui/Blocks';
 import { fade } from '../components/ui/motion';
 import CompanyLogo from '../components/CompanyLogo';
-import { bonds } from '../data/markets';
+import { leadUrl } from '../services/leads';
+import { bondDefaults } from '../data/markets';
+import { useContent } from '../services/content';
+import { hubHeroStats } from '../data/heroStats';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 
@@ -24,7 +27,8 @@ const ratingColor = (r) => (r === 'AAA' ? 'bg-emerald-50 text-emerald-700' : r.s
 
 function BondsMarket() {
   const [f, setF] = useState('all');
-  const list = useMemo(() => bonds.filter(filters.find((x) => x.k === f).fn), [f]);
+  const bonds = useContent('data.bonds', bondDefaults);
+  const list = useMemo(() => bonds.filter(filters.find((x) => x.k === f).fn), [bonds, f]);
   return (
     <>
       <motion.div variants={fade} className="mb-6 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
@@ -60,7 +64,7 @@ function BondsMarket() {
                 <div><p className="text-slate-400">Maturity</p><p className="font-bold text-slate-700">{b.maturity}</p></div>
                 <div><p className="text-slate-400">Min. invest</p><p className="font-bold text-slate-700">{inr(b.min)}</p></div>
               </div>
-              <Link to="/open-account" className="mt-5 rounded-lg bg-brand-500 py-2 text-center text-sm font-semibold text-white transition group-hover:bg-brand-600 group-hover:shadow-lg group-hover:shadow-brand-500/30">
+              <Link to={leadUrl('corporate-bonds', b.logo)} className="mt-5 rounded-lg bg-brand-500 py-2 text-center text-sm font-semibold text-white transition group-hover:bg-brand-600 group-hover:shadow-lg group-hover:shadow-brand-500/30">
                 Invest now
               </Link>
             </motion.div>
@@ -113,9 +117,11 @@ function ReturnsCalc() {
 }
 
 export default function CorporateBonds() {
+  const bonds = useContent('data.bonds', bondDefaults);
   return (
     <>
       <PageHero
+        lead={{ from: 'corporate-bonds' }}
         trail={[{ label: 'Products' }, { label: 'Corporate Bonds' }]}
         eyebrow="Corporate Bonds"
         title="Earn fixed returns up to"
@@ -124,7 +130,7 @@ export default function CorporateBonds() {
         bullets={['Yields from 7.5% to 12%', 'Monthly interest options', 'Start with just ₹10,000', 'Listed on NSE & BSE']}
         visual="bonds"
         ctaLabel="Explore Bonds"
-        stats={[{ v: '12%', l: 'Yields up to' }, { v: '₹10,000', l: 'Min. investment' }, { v: '100+', l: 'Bonds listed' }]}
+        stats={hubHeroStats['/products/corporate-bonds']}
       />
 
       <Section className="!py-10 bg-white">
@@ -186,17 +192,7 @@ export default function CorporateBonds() {
         ]} />
       </Section>
 
-      <Section className="bg-white">
-        <SectionHeading eyebrow="FAQs" title="Frequently asked questions" />
-        <FAQ items={[
-          { q: 'Are corporate bonds safe?', a: 'Safety depends on the issuer\'s credit rating. AAA bonds carry the lowest risk; lower-rated bonds offer higher yields with higher risk.' },
-          { q: 'What is YTM?', a: 'Yield to Maturity is the total annualised return you earn if you hold the bond until maturity, including coupon and any price difference.' },
-          { q: 'Is TDS deducted on bond interest?', a: 'For listed bonds held in demat form, TDS may apply as per current tax rules. Interest is taxable at your slab rate.' },
-          { q: 'Can I sell before maturity?', a: 'Yes, listed bonds can be sold on NSE/BSE, subject to market liquidity and prevailing prices.' },
-        ]} />
-      </Section>
-
-      <CTABanner title="Start earning fixed income today" sub="Open a free account and invest in bonds from ₹10,000." label="Explore Bonds" />
+      <CTABanner title="Start earning fixed income today" sub="Open a free account and invest in bonds from ₹10,000." label="Explore Bonds" to={leadUrl('corporate-bonds')} />
     </>
   );
 }

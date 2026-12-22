@@ -1,6 +1,6 @@
 import {
   TbChartCandle, TbBolt, TbArrowsExchange, TbCoin, TbWorld, TbChartPie,
-  TbScale, TbCalendarDollar, TbShieldCheck, TbBulb, TbId,
+  TbCalendarDollar, TbShieldCheck, TbBulb, TbId,
   TbBell, TbLock, TbReceiptOff, TbChartLine, TbTargetArrow, TbSparkles, TbUsers,
   TbClockHour4, TbFileCheck, TbHeadset, TbRefresh, TbTax, TbBuildingBank, TbGauge,
   TbHeartbeat, TbUmbrella, TbFlame, TbCar, TbBuildingFactory2, TbHeartHandshake,
@@ -8,24 +8,20 @@ import {
   TbCalculator, TbBuildingHospital, TbFirstAidKit, TbTool, TbUserShield, TbWallet,
 } from 'react-icons/tb';
 import { loanTypes } from './nav';
-import { insuranceCategories, getCategory, getInsurer, categoryProviders, categoryPlans } from './insurance';
+import { insuranceCategories, categoryProviders, categoryPlans, partnerPoints } from './insurance';
 
 const openSteps = [
-  { title: 'Enter mobile number', desc: 'Verify with a one-time password' },
+  { title: 'Share your details', desc: 'Name and mobile number' },
   { title: 'Complete KYC', desc: 'PAN, Aadhaar & bank details online' },
   { title: 'e-Sign', desc: 'Sign digitally with Aadhaar OTP' },
   { title: 'Start investing', desc: 'Account active in minutes' },
 ];
 
-const commonFaq = [
-  { q: 'Is Guardian Enterprises registered?', a: 'Yes. Guardian Enterprises is an AMFI-registered Mutual Fund Distributor and works with SEBI-registered partners for broking, depository and research services.' },
-  { q: 'How long does account opening take?', a: 'Most accounts are opened within 10 minutes once your PAN, Aadhaar and bank details are verified. In rare cases manual verification can take up to 24 hours.' },
-  { q: 'Is there any account opening charge?', a: 'No. Account opening is completely free. There are no hidden charges — see our Pricing page for the complete charge sheet.' },
-];
-
 /* =============== TRADE & INVEST =============== */
 export const tradePages = {
   stocks: {
+    ctaLabel: 'Start Investing',
+    banner: { title: 'Own a piece of India\'s biggest companies', sub: 'Share your details and our team will help you buy your first stock.', label: 'Start Buying Stocks' },
     trail: [{ label: 'Trade & Invest' }, { label: 'Stocks' }],
     eyebrow: 'Equity delivery',
     title: 'Invest in stocks with',
@@ -34,23 +30,12 @@ export const tradePages = {
     bullets: ['₹0 brokerage on delivery', 'Advanced TradingView charts', 'Free stock research calls', 'Instant UPI fund transfer'],
     visual: 'trade',
     stats: [{ v: '5,000+', l: 'Listed stocks' }, { v: '0.02s', l: 'Order execution' }, { v: '₹0', l: 'Delivery brokerage' }],
-    featuresTitle: 'Everything you need to invest in stocks',
-    features: [
-      { icon: TbChartLine, title: 'Pro-grade charts', desc: '100+ indicators, drawing tools and multi-timeframe charts built in.' },
-      { icon: TbBulb, title: 'Research-backed ideas', desc: 'Daily stock picks with target price and stop-loss from our research desk.' },
-      { icon: TbBell, title: 'Smart price alerts', desc: 'Get notified on price, volume and news triggers for your watchlist.' },
-      { icon: TbTargetArrow, title: 'GTT orders', desc: 'Set Good-Till-Triggered orders that stay valid for up to a year.' },
-      { icon: TbRefresh, title: 'SIP in stocks', desc: 'Buy your favourite stocks every week or month automatically.' },
-      { icon: TbLock, title: 'Secure holdings', desc: 'Shares stay in your own demat account with CDSL — always.' },
-    ],
+    topStocks: true,
     steps: openSteps,
-    faqs: [
-      { q: 'What is the minimum amount to invest in stocks?', a: 'You can buy even a single share. There is no minimum investment amount.' },
-      { q: 'Are there any charges on delivery trades?', a: 'Brokerage on delivery is ₹0. Statutory charges like STT, exchange fees, GST and stamp duty apply as per regulations.' },
-      ...commonFaq,
-    ],
   },
   intraday: {
+    ctaLabel: 'Start Trading',
+    banner: { title: 'Ready for your next intraday trade?', sub: 'Talk to our team and get set up for intraday trading.', label: 'Start Intraday Trading' },
     trail: [{ label: 'Trade & Invest' }, { label: 'Intraday Trading' }],
     eyebrow: 'Intraday',
     title: 'Trade intraday at',
@@ -70,13 +55,10 @@ export const tradePages = {
       { icon: TbHeadset, title: 'Dedicated dealer desk', desc: 'Call & trade support when you need it most.' },
     ],
     steps: openSteps,
-    faqs: [
-      { q: 'What is intraday trading?', a: 'Buying and selling a stock within the same trading day. Positions not closed by 3:15 PM are squared off automatically.' },
-      { q: 'How much margin do I get?', a: 'Up to 5x on eligible stocks as per exchange peak-margin rules. Margin varies by stock volatility.' },
-      ...commonFaq,
-    ],
   },
   'futures-options': {
+    ctaLabel: 'Start Trading',
+    banner: { title: 'Trade F&O with the right tools', sub: 'Our team will help you activate the F&O segment.', label: 'Activate F&O' },
     trail: [{ label: 'Trade & Invest' }, { label: 'Futures & Options' }],
     eyebrow: 'Derivatives',
     title: 'Trade Futures & Options with',
@@ -96,13 +78,10 @@ export const tradePages = {
       { icon: TbLock, title: 'Risk controls', desc: 'Kill-switch and loss limits to keep discipline in your trading.' },
     ],
     steps: openSteps,
-    faqs: [
-      { q: 'How do I activate F&O trading?', a: 'Upload a proof of income (bank statement, ITR or salary slip) from the app. Activation usually happens within 24 hours.' },
-      { q: 'Are F&O trades risky?', a: 'Yes. Derivatives are leveraged instruments and most individual traders incur losses. Trade only with capital you can afford to lose.' },
-      ...commonFaq,
-    ],
   },
   commodities: {
+    ctaLabel: 'Start Trading',
+    banner: { title: 'Add gold, silver and crude to your portfolio', sub: 'Our team will help you activate commodity trading.', label: 'Start Commodity Trading' },
     trail: [{ label: 'Trade & Invest' }, { label: 'Commodities' }],
     eyebrow: 'MCX & NCDEX',
     title: 'Trade gold, silver & crude on',
@@ -122,52 +101,10 @@ export const tradePages = {
       { icon: TbGauge, title: 'Low margins', desc: 'Trade mini and micro contracts with smaller capital.' },
     ],
     steps: openSteps,
-    faqs: [{ q: 'What are commodity market timings?', a: 'MCX is open 9:00 AM – 11:30 PM (11:55 PM for some contracts during US daylight saving).' }, ...commonFaq],
-  },
-  currency: {
-    trail: [{ label: 'Trade & Invest' }, { label: 'Currency' }],
-    eyebrow: 'Currency derivatives',
-    title: 'Trade currency pairs on',
-    highlight: 'NSE & BSE',
-    sub: 'Trade USD-INR, EUR-INR, GBP-INR and JPY-INR futures & options. Hedge forex exposure or trade global macro themes.',
-    bullets: ['USD, EUR, GBP & JPY pairs', 'Low margin requirements', 'Flat ₹20 per order', 'Ideal for importers/exporters'],
-    visual: 'trade',
-    visualProps: { name: 'USDINR DEC FUT', price: '₹84.9125', chg: '+0.06%' },
-    stats: [{ v: '4', l: 'INR pairs' }, { v: '₹20', l: 'Per order' }, { v: '9–5', l: 'Market hours' }],
-    featuresTitle: 'Currency trading made simple',
-    features: [
-      { icon: TbWorld, title: 'Major pairs', desc: 'All exchange-traded INR pairs plus cross-currency contracts.' },
-      { icon: TbShieldCheck, title: 'Hedge forex risk', desc: 'Protect business or travel budgets from rupee volatility.' },
-      { icon: TbChartLine, title: 'Macro calendar', desc: 'RBI, Fed and data releases tracked in the app.' },
-      { icon: TbGauge, title: 'Low margin', desc: 'Currency contracts need a small fraction of contract value.' },
-      { icon: TbBell, title: 'Rate alerts', desc: 'Get notified when your target exchange rate is hit.' },
-      { icon: TbHeadset, title: 'Expert support', desc: 'Specialist desk for currency and commodity queries.' },
-    ],
-    steps: openSteps,
-    faqs: commonFaq,
-  },
-  etfs: {
-    trail: [{ label: 'Trade & Invest' }, { label: 'ETFs' }],
-    eyebrow: 'Exchange Traded Funds',
-    title: 'Diversify instantly with',
-    highlight: 'ETFs',
-    sub: 'Own the Nifty 50, gold, silver, banks or the US market in a single trade. Low expense ratios, real-time pricing, ₹0 delivery brokerage.',
-    bullets: ['Index, sector & gold ETFs', 'Expense ratios from 0.05%', 'Buy like a stock, any time', 'SIP in ETFs available'],
-    visual: 'mf',
-    stats: [{ v: '200+', l: 'ETFs available' }, { v: '0.05%', l: 'Lowest expense' }, { v: '₹0', l: 'Brokerage' }],
-    featuresTitle: 'Why invest in ETFs',
-    features: [
-      { icon: TbScale, title: 'Instant diversification', desc: 'Get 50 or 100 companies in a single unit.' },
-      { icon: TbPercentage, title: 'Very low cost', desc: 'Passive management keeps expense ratios tiny.' },
-      { icon: TbChartLine, title: 'Real-time pricing', desc: 'Buy and sell anytime during market hours.' },
-      { icon: TbCoin, title: 'Gold & silver ETFs', desc: 'Own precious metals without storage worries.' },
-      { icon: TbWorld, title: 'Global exposure', desc: 'Invest in Nasdaq 100 and S&P 500 via ETFs.' },
-      { icon: TbRefresh, title: 'ETF SIP', desc: 'Automate your ETF investments every month.' },
-    ],
-    steps: openSteps,
-    faqs: commonFaq,
   },
   'us-stocks': {
+    ctaLabel: 'Start Investing',
+    banner: { title: 'Own the world\'s biggest brands', sub: 'Share your details and start investing in US stocks.', label: 'Invest in US Stocks' },
     trail: [{ label: 'Trade & Invest' }, { label: 'US Stocks' }],
     eyebrow: 'Global investing',
     title: 'Invest in US stocks from',
@@ -187,9 +124,11 @@ export const tradePages = {
       { icon: TbBolt, title: 'Quick funding', desc: 'Remit funds online via your Indian bank account.' },
     ],
     steps: openSteps,
-    faqs: commonFaq,
   },
   'fixed-deposits': {
+    ctaLabel: 'Book an FD',
+    fdTable: true,
+    banner: { title: 'Lock in a better FD rate', sub: 'Our team will help you compare and book the right FD.', label: 'Book Your FD' },
     trail: [{ label: 'Trade & Invest' }, { label: 'Fixed Deposits' }],
     eyebrow: 'Fixed Deposits',
     title: 'Earn up to',
@@ -208,9 +147,10 @@ export const tradePages = {
       { icon: TbTax, title: 'Tax saver FDs', desc: '5-year FDs with deduction under section 80C.' },
     ],
     steps: openSteps,
-    faqs: commonFaq,
   },
   sip: {
+    ctaLabel: 'Start SIP',
+    banner: { title: 'Start small, grow every month', sub: 'Share your details and we will help you pick the right SIP.', label: 'Start Your SIP' },
     trail: [{ label: 'Trade & Invest' }, { label: 'SIP' }],
     eyebrow: 'Systematic Investment Plan',
     title: 'Build wealth with SIP from',
@@ -229,7 +169,6 @@ export const tradePages = {
       { icon: TbLock, title: 'Flexible', desc: 'Pause, modify or stop your SIP anytime with no penalty.' },
     ],
     steps: openSteps,
-    faqs: commonFaq,
   },
 };
 
@@ -243,7 +182,7 @@ export const productPages = {
     sub: 'One account for stocks, mutual funds, IPOs, ETFs, bonds and F&O. 100% paperless onboarding with Aadhaar e-Sign.',
     bullets: ['₹0 account opening', '₹0 AMC for the first year', 'Linked trading + demat account', 'Free research & advisory'],
     visual: 'demat',
-    stats: [{ v: '₹0', l: 'Opening charges' }, { v: '10 min', l: 'To get started' }, { v: '1 Lakh+', l: 'Happy investors' }],
+    stats: [{ v: '₹0', l: 'Opening charges' }, { v: '10 min', l: 'To get started' }, { v: '12,500+', l: 'Families served' }],
     featuresTitle: 'Demat account services we offer',
     features: [
       { icon: TbId, title: 'Paperless KYC', desc: 'Complete KYC with PAN, Aadhaar and a selfie — no forms.' },
@@ -255,9 +194,10 @@ export const productPages = {
     ],
     steps: openSteps,
     table: { title: 'Demat account charges', head: ['Service', 'Charge'], rows: [['Account opening', '₹0'], ['Annual maintenance (first year)', '₹0'], ['AMC from second year', '₹240 + GST'], ['Debit transaction (DP charge)', '₹20 per scrip'], ['Pledge creation', '₹20 per ISIN']] },
-    faqs: [{ q: 'What documents are needed?', a: 'PAN card, Aadhaar linked to mobile, a cancelled cheque or bank statement, and a signature on white paper.' }, ...commonFaq],
   },
   'mutual-funds': {
+    ctaLabel: 'Start Investing',
+    banner: { title: 'Find the right mutual fund for your goal', sub: 'Share your details and our team will help you choose a fund and start a SIP.', label: 'Invest in Mutual Funds' },
     trail: [{ label: 'Products' }, { label: 'Mutual Fund' }],
     eyebrow: 'Mutual Funds',
     title: 'Invest in Mutual Funds with',
@@ -265,24 +205,7 @@ export const productPages = {
     sub: 'Choose from 5,000+ direct mutual funds across equity, debt, hybrid and index categories. Start a SIP from ₹100 with expert guidance.',
     bullets: ['Direct plans — higher returns', 'SIP from ₹100/month', 'Tax-saving ELSS funds', 'Personal advisor for portfolio review'],
     visual: 'mf',
-    stats: [{ v: '5,000+', l: 'Mutual funds' }, { v: '40+', l: 'AMCs' }, { v: '₹250 Cr+', l: 'AUM advised' }],
-    featuresTitle: 'Smarter mutual fund investing',
-    features: [
-      { icon: TbChartPie, title: 'Curated collections', desc: 'Top-rated funds handpicked by our research team for every goal.' },
-      { icon: TbReceiptOff, title: 'Zero commission', desc: 'Direct plans save up to 1.5% per year in fees.' },
-      { icon: TbTax, title: 'Tax saving', desc: 'ELSS funds offer ₹1.5 lakh deduction under 80C.' },
-      { icon: TbRefresh, title: 'Import external funds', desc: 'Track all your mutual funds in one dashboard via CAS.' },
-      { icon: TbCalculator, title: 'Goal planning', desc: 'Map SIPs to retirement, house or child education.' },
-      { icon: TbHeadset, title: 'Advisor support', desc: 'Free portfolio review with a certified advisor.' },
-    ],
-    steps: [
-      { title: 'Pick a fund', desc: 'Compare returns, risk & ratings' },
-      { title: 'Choose SIP or lumpsum', desc: 'Start with as little as ₹100' },
-      { title: 'Pay via UPI', desc: 'Set up auto-pay in one tap' },
-      { title: 'Track & grow', desc: 'Live NAV and goal tracking' },
-    ],
-    table: { title: 'Popular fund categories', head: ['Category', 'Risk', 'Ideal horizon', 'Avg. 5Y return*'], rows: [['Large Cap', 'Moderate', '5+ years', '14.2%'], ['Flexi Cap', 'High', '5+ years', '17.1%'], ['Small Cap', 'Very high', '7+ years', '24.5%'], ['ELSS', 'High', '3+ years (lock-in)', '16.8%'], ['Liquid', 'Low', '1 day – 3 months', '6.9%']] },
-    faqs: [{ q: 'What is the difference between direct and regular plans?', a: 'Direct plans have no distributor commission, so their expense ratio is lower and returns are higher over time.' }, { q: 'Can I withdraw anytime?', a: 'Yes, except ELSS funds which have a 3-year lock-in. Some funds charge an exit load if redeemed early.' }, ...commonFaq],
+    stats: [{ v: '5,000+', l: 'Mutual funds' }, { v: '₹1,000 Cr+', l: 'Total portfolio managed' }],
   },
   'pro-insights': {
     trail: [{ label: 'Products' }, { label: 'Pro Insights' }],
@@ -303,7 +226,6 @@ export const productPages = {
       { icon: TbHeadset, title: 'Ask an analyst', desc: 'Get your portfolio questions answered by experts.' },
     ],
     steps: openSteps,
-    faqs: [{ q: 'Is Pro Insights free?', a: 'Basic research is free for all clients. Premium model portfolios are available on a monthly subscription.' }, ...commonFaq],
   },
 };
 
@@ -317,7 +239,8 @@ const insuranceContent = {
   'home-factory': { title: 'Complete protection for your', highlight: 'home & factory', sub: 'Home insurance for your house and belongings, and package policies for factories — fire, burglary, machinery breakdown, stock and workmen compensation.', accent: 'Sum insured', amount: '₹25 Crore', icon: TbBuildingFactory2 },
 };
 
-const insuranceFeatures = {
+/* What each type of cover includes; shown next to the lead form. */
+export const insuranceFeatures = {
   life: [
     { icon: TbWallet, title: 'Guaranteed returns', desc: 'Savings plans with assured maturity benefits.' },
     { icon: TbTax, title: 'Tax benefits', desc: 'Premiums deductible under 80C, maturity tax-free under 10(10D).' },
@@ -399,57 +322,16 @@ export const insurancePages = Object.fromEntries(
         ctaLabel: 'Get Free Quote',
         stats: [{ v: String(partners.length), l: 'Insurance partners' }, { v: '₹0', l: 'Advisory fee' }, { v: '24×7', l: 'Claim helpline' }],
         category: t.slug,
-        partners: partners.map((p) => ({ ...p, stat: partnerStat(p, t.slug) })),
+        partners: partners.map((p) => ({ ...p, stat: partnerStat(p, t.slug), points: partnerPoints(t.slug, p.id) })),
         partnersTitle: `Compare ${t.short.toLowerCase()} insurance from our partners`,
         plansTitle: `Popular ${t.short.toLowerCase()} insurance plans`,
         plans: categoryPlans[t.slug],
-        featuresTitle: `What ${t.label.replace(/ \(.*\)/, '').toLowerCase()} covers`,
-        features: insuranceFeatures[t.slug],
+        banner: { title: `Get the right ${t.short.toLowerCase()} cover today`, sub: 'Free advice, the same premium as the insurer and help with every claim.', label: `Get ${t.short} Insurance Quote` },
         steps: insuranceSteps,
-        faqs: [
-          { q: `How much ${t.short.toLowerCase()} cover do I need?`, a: 'It depends on your income, liabilities, assets and dependents. Our advisors will help you calculate the right cover at no cost.' },
-          { q: 'Does Guardian Enterprises charge any fee?', a: 'No. You pay the same premium as buying directly from the insurer, with free advisory and claim assistance from us.' },
-          { q: 'Will you help during claims?', a: 'Yes. Our claim desk coordinates with the insurer, hospital, garage or surveyor and follows up until your claim is settled.' },
-        ],
       },
     ];
   }),
 );
-
-/** Page for one insurer inside one category, e.g. /products/insurance/health/niva-bupa */
-export function insurerPage(categorySlug, id) {
-  const cat = getCategory(categorySlug);
-  const ins = getInsurer(id);
-  if (!cat || !ins || !cat.providers.includes(id)) return null;
-  const stat = partnerStat(ins, categorySlug);
-  const others = categoryProviders(categorySlug).filter((p) => p.id !== id);
-  return {
-    trail: [{ label: 'Products' }, { label: 'Insurance', to: '/products/insurance' }, { label: cat.label, to: `/products/insurance/${cat.slug}` }, { label: ins.name }],
-    eyebrow: `${cat.short} Insurance partner`,
-    title: ins.name,
-    highlight: `${cat.short.toLowerCase()} insurance`,
-    sub: `Compare ${cat.short.toLowerCase()} insurance plans from ${ins.name}. Get free expert advice, the same premium as the insurer and lifelong claim support from Guardian Enterprises.`,
-    bullets: [`${stat.l.replace('*', '')}: ${stat.v}`, 'Same premium as insurer', 'Instant policy issuance', 'Free claim assistance'],
-    visual: 'shield',
-    visualProps: { accent: ins.name, amount: insuranceContent[categorySlug].amount, ratio: stat.v, ratioLabel: stat.l.replace('*', ''), logo: id, premium: categoryPlans[categorySlug][0].premium },
-    ctaLabel: 'Get Free Quote',
-    stats: [stat, { v: ins.stats.since ? `Since ${ins.stats.since}` : '—', l: 'In India' }, { v: '₹0', l: 'Advisory fee' }],
-    insurer: ins,
-    category: categorySlug,
-    plansTitle: `${cat.short} insurance plans from ${ins.name}`,
-    plans: categoryPlans[categorySlug],
-    partners: others.map((p) => ({ ...p, stat: partnerStat(p, categorySlug) })),
-    partnersTitle: `Compare with other ${cat.short.toLowerCase()} insurers`,
-    featuresTitle: `Why buy ${ins.name} through Guardian`,
-    features: insuranceFeatures[categorySlug],
-    steps: insuranceSteps,
-    faqs: [
-      { q: `Is buying ${ins.name} through Guardian costlier?`, a: 'No. Premiums are exactly the same as buying from the insurer directly.' },
-      { q: 'Are the plan names and premiums exact?', a: 'Plans and premiums shown are indicative. The final premium depends on age, cover, health/asset details and the insurer\'s underwriting.' },
-      { q: 'Who settles the claim?', a: `${ins.name} settles the claim. Guardian Enterprises helps you file it, follows up and stays with you until it is settled.` },
-    ],
-  };
-}
 
 /* =============== LOANS =============== */
 const loanContent = {
@@ -493,12 +375,8 @@ export const loanPages = Object.fromEntries(
           { title: 'Submit documents', desc: 'Upload online securely' },
           { title: 'Get disbursal', desc: 'Money in your bank account' },
         ],
+        banner: { title: 'Need funds quickly?', sub: 'Share your details and our loan team will call you with the best offers.', label: `Apply for ${l.label}` },
         emi: { principal: parseInt(c.amount.replace(/\D/g, ''), 10), rate: parseFloat(c.rate) },
-        faqs: [
-          { q: 'Does checking eligibility affect my credit score?', a: 'No. Eligibility checks use a soft enquiry, which does not impact your CIBIL score.' },
-          { q: 'Are rates fixed?', a: 'Rates shown are starting rates. Your final rate depends on credit score, income and lender policy.' },
-          { q: 'Can I prepay my loan?', a: 'Yes. Floating-rate loans to individuals have no prepayment charges. Fixed-rate loans may carry a small fee.' },
-        ],
       },
     ];
   }),

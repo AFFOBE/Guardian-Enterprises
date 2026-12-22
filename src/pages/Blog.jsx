@@ -2,6 +2,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiClock, FiArrowRight, FiArrowLeft } from 'react-icons/fi';
 import { Container, Breadcrumbs, CTABanner } from '../components/ui/Blocks';
+import { leadUrl } from '../services/leads';
 import { fade, stagger } from '../components/ui/motion';
 import { blogs, blogCategories, getBlog, blogSlug } from '../data/content';
 import { Cover, ArticleBody } from '../components/ArticleParts';
@@ -111,7 +112,7 @@ export function BlogPost() {
             <div className="mt-10 rounded-3xl navy-gradient-bg p-6 text-white sm:p-8">
               <p className="font-heading text-xl font-bold">Talk to a Guardian advisor — free</p>
               <p className="mt-1 text-sm text-white/70">Get a personalised plan for your goals.</p>
-              <Link to="/open-account" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-navy">Get started <FiArrowRight /></Link>
+              <Link to={leadUrl('demat-account')} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-navy">Get started <FiArrowRight /></Link>
             </div>
             <Link to="/blog" className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand-500"><FiArrowLeft /> All articles</Link>
           </div>

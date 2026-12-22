@@ -2,6 +2,7 @@ import { FaApple, FaGooglePlay } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInLeft, fadeInRight, hoverScale } from '../utils/animations';
 import { PhoneFrame, MFScreen } from './ui/Visuals';
+import { LeadCTA } from './ui/Blocks';
 import infinity from '../assets/brand/infinity.png';
 
 export default function AppDownload() {
@@ -43,18 +44,9 @@ export default function AppDownload() {
               zero commission. Available on iOS and Android.
             </p>
 
-            {/* Phone Input */}
-            <div className="mb-5 sm:mb-6 max-w-md mx-auto lg:mx-0">
-              <div className="flex flex-col sm:flex-row">
-                <input
-                  type="tel"
-                  placeholder="Enter your mobile number"
-                  className="flex-1 px-4 py-2.5 sm:py-3 text-sm text-slate-700 placeholder-slate-400 focus:outline-none border border-white/20 rounded-lg sm:rounded-l-lg sm:rounded-r-none"
-                />
-                <button className="bg-white text-brand-500 px-5 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm hover:bg-slate-50 transition-colors whitespace-nowrap mt-2 sm:mt-0 rounded-lg sm:rounded-l-none sm:rounded-r-lg">
-                  Get Started →
-                </button>
-              </div>
+            {/* Name + mobile */}
+            <div className="mb-5 sm:mb-6 max-w-lg mx-auto lg:mx-0">
+              <LeadCTA from="app-download" label="Get Started →" dark />
             </div>
 
             {/* App Store Buttons */}

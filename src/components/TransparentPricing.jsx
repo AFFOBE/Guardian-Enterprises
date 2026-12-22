@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, hoverScale } from '../utils/animations';
+import { useContent } from '../services/content';
+import { pricingDefault } from '../data/home';
 
 const MotionLink = motion.create(Link);
 
+const cardBg = ['bg-brand-50', 'bg-green-50', 'bg-blue-50', 'bg-purple-50'];
+
 export default function TransparentPricing() {
-  const cards = [
-    { amount: '₹0', label: 'Account Opening Charges', bg: 'bg-brand-50' },
-    { amount: '₹0', label: 'Advisory Fee for First Year', bg: 'bg-green-50' },
-    { amount: '₹0', label: 'Commission on Mutual Fund SIPs', bg: 'bg-blue-50' },
-    { amount: '₹0', label: 'Demat Account Maintenance', bg: 'bg-purple-50' },
-  ];
+  const { title, cards } = useContent('home.pricing', pricingDefault);
 
   return (
     <motion.section 
@@ -25,7 +24,7 @@ export default function TransparentPricing() {
         <motion.div variants={fadeInUp} className="text-center mb-10 sm:mb-12">
           <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800">
             <span className="text-brand-500">✦</span>{' '}
-            TRANSPARENT PRICING. NO HIDDEN CHARGES.{' '}
+            {title}{' '}
             <span className="text-brand-500">✦</span>
           </h2>
           <div className="w-16 h-1 brand-gradient-bg rounded-full mx-auto mt-3" />
@@ -38,7 +37,7 @@ export default function TransparentPricing() {
               key={i}
               variants={fadeInUp}
               whileHover="hover"
-              className={`${card.bg} border border-slate-100 rounded-2xl p-4 sm:p-6 text-center cursor-default`}
+              className={`${cardBg[i % cardBg.length]} border border-slate-100 rounded-2xl p-4 sm:p-6 text-center cursor-default`}
             >
               <motion.div variants={hoverScale}>
                 <p className="font-heading text-3xl sm:text-4xl md:text-5xl font-black text-slate-800">{card.amount}</p>

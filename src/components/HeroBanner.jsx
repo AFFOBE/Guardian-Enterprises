@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiCheckCircle } from 'react-icons/fi';
 import { TbStarFilled } from 'react-icons/tb';
 import { fadeInUp, staggerContainer } from '../utils/animations';
-import { MobileCTA } from './ui/Blocks';
+import { LeadCTA } from './ui/Blocks';
 import { PhoneFrame, TradeScreen, MFScreen, Float, AreaChart } from './ui/Visuals';
 import AnimatedGrid from './AnimatedGrid';
 import infinity from '../assets/brand/infinity.png';
@@ -58,7 +58,7 @@ export default function HeroBanner() {
           </motion.p>
 
           <motion.div variants={fadeInUp} className="mt-7">
-            <MobileCTA />
+            <LeadCTA />
           </motion.div>
 
           <motion.div variants={fadeInUp} className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">

@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowRight } from 'react-icons/fi';
-import { PageHero, Section, SectionHeading, FeatureGrid, Steps, FAQ, CTABanner, InfoTable } from '../components/ui/Blocks';
+import { FiCheckCircle } from 'react-icons/fi';
+import { PageHero, Section, SectionHeading, FeatureGrid, Steps, CTABanner, InfoTable } from '../components/ui/Blocks';
 import { fade } from '../components/ui/motion';
-import { tradePages, productPages, insurancePages, loanPages, insurerPage } from '../data/pages';
+import { tradePages, productPages, insurancePages, loanPages } from '../data/pages';
 import CompanyLogo from '../components/CompanyLogo';
+import TopStocks from '../components/TopStocks';
+import FdRates from '../components/FdRates';
+import { leadUrl } from '../services/leads';
+import { useContent } from '../services/content';
+import { pageTextKey, mergePageText } from '../data/pageText';
+import { partnersKey, defaultCategoryPartners } from '../data/insurance';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 
@@ -53,40 +59,59 @@ function EMICalculator({ principal = 500000, rate = 10.5 }) {
   );
 }
 
-export function ProductTemplate({ page }) {
+/** Insurance partner box. The whole list (add/remove/points) is managed from the admin panel. */
+function PartnerCard({ partner: p, from }) {
+  const points = p.points || [];
+  return (
+    <motion.div variants={fade} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} className="flex flex-col rounded-3xl border border-slate-100 bg-white p-7 shadow-sm transition-shadow hover:shadow-[0_24px_50px_-20px_rgba(14,30,91,0.3)]">
+      <CompanyLogo id={p.id} name={p.name} color={p.color} size="xl" className="self-start" />
+      <p className="mt-4 font-heading text-xl font-extrabold text-navy">{p.name}</p>
+      {p.stat?.v && <p className="mt-0.5 text-xs text-slate-500">{p.stat.l}: <b className="text-emerald-600">{p.stat.v}</b></p>}
+      <ul className="mb-6 mt-5 space-y-2.5">
+        {points.map((t, i) => (
+          <li key={i} className="flex items-start gap-2 text-sm text-slate-600"><FiCheckCircle className="mt-0.5 shrink-0 text-emerald-500" /> {t}</li>
+        ))}
+      </ul>
+      <Link to={leadUrl(from, p.id)} aria-label={`Apply now: ${p.name}`} className="btn-shine mt-auto rounded-lg bg-brand-500 py-3 text-center font-semibold text-white transition hover:bg-brand-600">Apply Now</Link>
+    </motion.div>
+  );
+}
+
+/** Live partner grid for an insurance category. */
+function InsurancePartners({ page }) {
+  const partners = useContent(partnersKey(page.category), defaultCategoryPartners(page.category));
+  if (!partners.length) return null;
+  return (
+    <Section className="bg-[#F6F8FC]">
+      <SectionHeading eyebrow="Our partners" title={page.partnersTitle} sub="Compare plans side by side — same premium as the insurer, plus free claim support." />
+      <div className={`grid gap-6 sm:grid-cols-2 ${partners.length === 4 ? '' : 'lg:grid-cols-3'}`}>
+        {partners.map((p) => <PartnerCard key={p.id} partner={p} from={page.lead.from} />)}
+      </div>
+      <p className="mt-6 text-center text-[11px] text-slate-400">*Indicative figures based on insurers' public disclosures; please verify the latest numbers before buying.</p>
+    </Section>
+  );
+}
+
+export function ProductTemplate({ page: base }) {
+  const override = useContent(pageTextKey(base.lead?.from), null);
+  const page = mergePageText(base, override);
   return (
     <>
       <PageHero {...page} />
 
-      <Section className="bg-white">
-        <SectionHeading eyebrow="Features" title={page.featuresTitle} />
-        <FeatureGrid items={page.features} />
-      </Section>
+      {page.topStocks && <TopStocks />}
 
-      {page.partners?.length > 0 && (
-        <Section className="bg-[#F6F8FC]">
-          <SectionHeading eyebrow="Our partners" title={page.partnersTitle} sub="Compare plans side by side — same premium as the insurer, plus free claim support." />
-          <div className={`grid gap-4 sm:grid-cols-2 ${page.partners.length === 4 ? 'lg:grid-cols-4' : page.partners.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
-            {page.partners.map((p) => (
-              <motion.div key={p.id} variants={fade} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}>
-                <Link
-                  to={`/products/insurance/${page.category}/${p.id}`}
-                  className="group flex h-full items-center gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all hover:border-brand-200 hover:shadow-[0_24px_50px_-20px_rgba(14,30,91,0.3)]"
-                >
-                  <CompanyLogo id={p.id} name={p.name} color={p.color} size="lg" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-heading font-bold text-navy transition-colors group-hover:text-brand-600">{p.name}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{p.stat.l.replace('*', '')}: <b className="text-emerald-600">{p.stat.v}</b></p>
-                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-500">
-                      View plans <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-          <p className="mt-6 text-center text-[11px] text-slate-400">*Indicative figures based on insurers' public disclosures; please verify the latest numbers before buying.</p>
+      {page.fdTable && <FdRates />}
+
+      {page.features && (
+        <Section className="bg-white">
+          <SectionHeading eyebrow="Features" title={page.featuresTitle} />
+          <FeatureGrid items={page.features} />
         </Section>
+      )}
+
+      {page.category && (
+        <InsurancePartners page={page} />
       )}
 
       {page.plans && (
@@ -97,14 +122,13 @@ export function ProductTemplate({ page }) {
               <motion.div key={pl.name} variants={fade} whileHover={{ y: -6 }} className="flex flex-col rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-xl hover:shadow-navy/10">
                 <div className="flex items-center justify-between">
                   <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-600">{pl.type}</span>
-                  {page.insurer && <CompanyLogo id={page.insurer.id} name={page.insurer.name} color={page.insurer.color} size="sm" />}
                 </div>
                 <p className="mt-3 flex-1 font-heading font-bold text-navy">{pl.name}</p>
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
                   <div><p className="text-slate-400">Cover</p><p className="font-bold text-slate-800">{pl.cover}</p></div>
                   <div><p className="text-slate-400">Premium</p><p className="font-bold text-slate-800">{pl.premium}</p></div>
                 </div>
-                <Link to={page.insurer?.applyUrl || '/open-account'} className="mt-4 block rounded-lg border border-brand-500 py-2 text-center text-sm font-semibold text-brand-500 transition hover:bg-brand-500 hover:text-white">Get quote</Link>
+                <Link to={leadUrl(page.lead.from)} className="mt-4 block rounded-lg border border-brand-500 py-2 text-center text-sm font-semibold text-brand-500 transition hover:bg-brand-500 hover:text-white">Get quote</Link>
               </motion.div>
             ))}
           </div>
@@ -130,38 +154,31 @@ export function ProductTemplate({ page }) {
         <Steps steps={page.steps} />
       </Section>
 
-      <Section className="bg-[#F6F8FC]">
-        <SectionHeading eyebrow="FAQs" title="Frequently asked questions" />
-        <FAQ items={page.faqs} />
-      </Section>
-
-      <CTABanner />
+      <CTABanner {...page.banner} to={leadUrl(page.lead.from)} />
     </>
   );
 }
 
+/** Adds the lead source, so the form page knows where the visitor came from. */
+const withLead = (pages, slug, prefix) => pages[slug] && { ...pages[slug], lead: { from: prefix + slug } };
+
 export function TradeRoute() {
   const { slug } = useParams();
-  const page = tradePages[slug];
+  const page = withLead(tradePages, slug, '');
   return page ? <ProductTemplate key={slug} page={page} /> : <Navigate to="/" replace />;
 }
 export function ProductRoute() {
   const { slug } = useParams();
-  const page = productPages[slug];
+  const page = withLead(productPages, slug, '');
   return page ? <ProductTemplate key={slug} page={page} /> : <Navigate to="/" replace />;
 }
 export function InsuranceRoute() {
   const { slug } = useParams();
-  const page = insurancePages[slug];
+  const page = withLead(insurancePages, slug, 'insurance-');
   return page ? <ProductTemplate key={slug} page={page} /> : <Navigate to="/products/insurance" replace />;
-}
-export function InsurerRoute() {
-  const { slug, provider } = useParams();
-  const page = insurerPage(slug, provider);
-  return page ? <ProductTemplate key={slug + provider} page={page} /> : <Navigate to={`/products/insurance/${slug}`} replace />;
 }
 export function LoanRoute() {
   const { slug } = useParams();
-  const page = loanPages[slug];
+  const page = withLead(loanPages, slug, 'loan-');
   return page ? <ProductTemplate key={slug} page={page} /> : <Navigate to="/products/loans" replace />;
 }

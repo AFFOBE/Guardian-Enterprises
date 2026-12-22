@@ -1,9 +1,10 @@
-import { insuranceCategories, insurers } from './insurance';
+import { insuranceCategories } from './insurance';
+import { leadUrl } from '../services/leads';
 import {
-  TbSearch, TbReceiptTax, TbCalculator, TbBook,
-  TbFlame, TbCalendarTime, TbLock, TbChartLine, TbBuildingStore, TbListCheck,
-  TbChartCandle, TbBolt, TbArrowsExchange, TbBuildingBank, TbCoin, TbWorld,
-  TbChartPie, TbRocket, TbScale, TbCertificate, TbPigMoney, TbCalendarDollar,
+  TbReceiptTax, TbCalculator, TbBook,
+  TbFlame, TbCalendarTime, TbLock, TbChartLine, TbListCheck,
+  TbChartCandle, TbBolt, TbArrowsExchange, TbCoin, TbWorld,
+  TbChartPie, TbRocket, TbCertificate, TbPigMoney, TbCalendarDollar,
   TbShieldCheck, TbBulb, TbCash, TbFileCertificate, TbId,
   TbCar, TbHome, TbBriefcase,
   TbSchool, TbDiamond, TbNews, TbTrendingUp, TbBuildingSkyscraper,
@@ -18,9 +19,7 @@ export const tradeInvest = {
       heading: 'Invest',
       items: [
         { label: 'Stocks', desc: 'Buy & hold shares of top Indian companies', to: '/trade/stocks', icon: TbChartCandle },
-        { label: 'Mutual Funds', desc: '5,000+ direct funds, ₹0 commission', to: '/products/mutual-funds', icon: TbChartPie },
         { label: 'IPO', desc: 'Apply to upcoming IPOs via UPI', to: '/products/ipo', icon: TbRocket },
-        { label: 'ETFs', desc: 'Low-cost index & sector ETFs', to: '/trade/etfs', icon: TbScale },
         { label: 'US Stocks', desc: 'Own Apple, Google, Tesla & more', to: '/trade/us-stocks', icon: TbWorld },
         { label: 'Corporate Bonds', desc: 'Fixed returns up to 12% p.a.', to: '/products/corporate-bonds', icon: TbCertificate },
         { label: 'Fixed Deposits', desc: 'Higher FD rates from top banks', to: '/trade/fixed-deposits', icon: TbPigMoney },
@@ -33,7 +32,6 @@ export const tradeInvest = {
         { label: 'Intraday Trading', desc: 'Trade with up to 5x intraday margin', to: '/trade/intraday', icon: TbBolt },
         { label: 'Futures & Options', desc: 'Advanced option chain & strategies', to: '/trade/futures-options', icon: TbArrowsExchange },
         { label: 'Commodities', desc: 'Gold, silver, crude oil on MCX', to: '/trade/commodities', icon: TbCoin },
-        { label: 'Currency', desc: 'USD-INR, EUR-INR & more pairs', to: '/trade/currency', icon: TbBuildingBank },
         { label: 'Margin Trading (MTF)', desc: 'Buy now, pay later up to 4x', to: '/products/mtf', icon: TbGauge },
       ],
     },
@@ -42,15 +40,12 @@ export const tradeInvest = {
     title: 'Open a free Demat account',
     desc: '₹0 account opening · Start trading in 10 minutes',
     cta: 'Open Demat Account',
-    to: '/open-account',
+    to: leadUrl('demat-account'),
   },
 };
 
-/* ───────── Insurance (categories → partner companies) ───────── */
-export const insuranceTypes = insuranceCategories.map((c) => ({
-  ...c,
-  children: c.providers.map((id) => ({ label: insurers[id].name, logo: id, to: `/products/insurance/${c.slug}/${id}` })),
-}));
+/* ───────── Insurance ───────── */
+export const insuranceTypes = insuranceCategories;
 
 /* ───────── Loans ───────── */
 export const loanTypes = [
@@ -66,22 +61,10 @@ export const loanTypes = [
 /* ───────── Products (cascading menu) ───────── */
 export const products = [
   { label: 'Demat Account Services', desc: 'Free account, paperless KYC', to: '/products/demat-account', icon: TbId },
-  {
-    label: 'Mutual Fund', desc: 'Direct plans, SIP & lumpsum', to: '/products/mutual-funds', icon: TbChartPie,
-    children: [
-      { label: 'Explore all funds', to: '/mutual-funds', icon: TbSearch },
-      { label: 'Equity funds', to: '/mutual-funds/category/equity', icon: TbTrendingUp },
-      { label: 'Debt funds', to: '/mutual-funds/category/debt', icon: TbBuildingBank },
-      { label: 'Hybrid funds', to: '/mutual-funds/category/hybrid', icon: TbScale },
-      { label: 'ELSS tax saver', to: '/mutual-funds/category/elss', icon: TbReceiptTax },
-      { label: 'Index funds & ETFs', to: '/mutual-funds/category/index', icon: TbChartLine },
-      { label: 'Gold & silver funds', to: '/mutual-funds/category/commodity', icon: TbCoin },
-      { label: 'SIP calculator', to: '/calculators/sip', icon: TbCalculator },
-    ],
-  },
+  { label: 'Mutual Funds', desc: 'Direct plans, SIP & lumpsum', to: '/products/mutual-funds', icon: TbChartPie },
   {
     label: 'Insurance', desc: 'Life, health, motor & more', to: '/products/insurance', icon: TbShieldCheck,
-    children: insuranceTypes.map((t) => ({ label: t.label, to: `/products/insurance/${t.slug}`, icon: t.icon, children: t.children })),
+    children: insuranceTypes.map((t) => ({ label: t.label, to: `/products/insurance/${t.slug}`, icon: t.icon })),
   },
   {
     label: 'IPO', desc: 'Current, upcoming & listed IPOs', to: '/products/ipo', icon: TbRocket,
@@ -90,8 +73,6 @@ export const products = [
       { label: 'Upcoming IPOs', to: '/products/ipo/upcoming', icon: TbCalendarTime },
       { label: 'Recently Closed', to: '/products/ipo/closed', icon: TbLock },
       { label: 'Listed IPOs', to: '/products/ipo/listed', icon: TbChartLine },
-      { label: 'Mainboard IPOs', to: '/products/ipo/mainboard', icon: TbBuildingSkyscraper },
-      { label: 'SME IPOs', to: '/products/ipo/sme', icon: TbBuildingStore },
       { label: 'Allotment Status', to: '/products/ipo/allotment-status', icon: TbListCheck },
       { label: 'IPO News', to: '/news/ipo', icon: TbNews },
     ],
@@ -118,6 +99,7 @@ export const newsCategories = [
 export const learnLinks = [
   { label: 'Blog & Guides', desc: 'Simple articles on money & markets', to: '/blog', icon: TbBook },
   { label: 'Calculators', desc: 'SIP, EMI, FD, retirement & more', to: '/calculators', icon: TbCalculator },
+  { label: 'EMI Calculator', desc: 'Plan your monthly loan EMI', to: '/calculators/emi', icon: TbHome },
   { label: 'Mutual Fund Guides', desc: 'Pick the right fund', to: '/blog/category/mutual-funds', icon: TbChartPie },
   { label: 'Tax Planning', desc: 'Save more tax legally', to: '/blog/category/tax-planning', icon: TbReceiptTax },
   { label: 'Stock Market Basics', desc: 'Start investing in stocks', to: '/blog/category/stocks', icon: TbChartCandle },

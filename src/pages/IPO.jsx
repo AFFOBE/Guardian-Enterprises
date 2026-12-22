@@ -3,12 +3,15 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowRight, FiCalendar, FiCheckCircle, FiSearch } from 'react-icons/fi';
 import {
-  TbUser, TbBuildingBank, TbUsersGroup, TbBriefcase, TbAnchor, TbUserStar, TbPercentage, TbShieldCheck, TbBolt, TbBulb,
+  TbUser, TbBuildingBank, TbUsersGroup, TbBriefcase, TbAnchor, TbUserStar,
 } from 'react-icons/tb';
-import { PageHero, Section, SectionHeading, FeatureGrid, Steps, FAQ, CTABanner, Container, Breadcrumbs, InfoTable } from '../components/ui/Blocks';
+import { PageHero, Section, SectionHeading, Steps, CTABanner, Container, Breadcrumbs, InfoTable } from '../components/ui/Blocks';
 import { fade, stagger } from '../components/ui/motion';
 import CompanyLogo from '../components/CompanyLogo';
-import { ipos, ipoTabs, ipoViews, getIpo, priceBand, minInvest, issueSizeText, listingGain } from '../data/ipo';
+import { leadUrl } from '../services/leads';
+import { useContent } from '../services/content';
+import { ipoDefaults, ipoTabs, ipoCategories, ipoViews, priceBand, minInvest, issueSizeText, listingGain } from '../data/ipo';
+import { hubHeroStats } from '../data/heroStats';
 
 const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const palette = ['#2643B4', '#0E7490', '#7C3AED', '#B45309', '#BE123C', '#047857'];
@@ -22,7 +25,7 @@ function StatusAction({ ipo }) {
     listed: ['Buy shares', 'bg-emerald-600 text-white hover:bg-emerald-700'],
   };
   const [label, cls] = map[ipo.status];
-  const to = ipo.status === 'closed' ? '/products/ipo/allotment-status' : '/open-account';
+  const to = ipo.status === 'closed' ? '/products/ipo/allotment-status' : leadUrl('ipo', ipo.slug);
   return <Link to={to} className={`whitespace-nowrap rounded-lg px-4 py-2 text-center text-sm font-semibold transition ${cls}`}>{label}</Link>;
 }
 
@@ -41,7 +44,7 @@ function IpoRow({ ipo }) {
         <div className="min-w-0">
           <p className="truncate font-heading font-bold text-navy transition-colors group-hover:text-brand-600">{ipo.name}</p>
           <div className="mt-0.5 flex items-center gap-1.5">
-            <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${ipo.board === 'SME' ? 'bg-amber-50 text-amber-700' : 'bg-brand-50 text-brand-700'}`}>{ipo.board}</span>
+            <span className="shrink-0 rounded bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand-700">{ipo.category}</span>
             <span className="truncate text-[11px] text-slate-400">{ipo.sector}</span>
           </div>
         </div>
@@ -60,11 +63,6 @@ function IpoRow({ ipo }) {
             <p className="text-[11px] text-slate-400">Listing gain</p>
             <p className={`text-sm font-bold ${gain >= 0 ? 'text-emerald-600' : 'text-rose-500'}`}>{gain >= 0 ? '+' : ''}{gain.toFixed(1)}%</p>
           </>
-        ) : ipo.subscription ? (
-          <>
-            <p className="text-[11px] text-slate-400">Subscribed</p>
-            <p className="text-sm font-bold text-emerald-600">{ipo.subscription.total}x</p>
-          </>
         ) : (
           <>
             <p className="text-[11px] text-slate-400">Issue size</p>
@@ -77,40 +75,42 @@ function IpoRow({ ipo }) {
   );
 }
 
-function IpoMarket({ initialTab = 'current', initialBoard = 'All' }) {
+function IpoMarket({ initialTab = 'current' }) {
   const [tab, setTab] = useState(initialTab);
-  const [board, setBoard] = useState(initialBoard);
+  const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
+  const ipos = useContent('data.ipos', ipoDefaults);
   const list = useMemo(
-    () => ipos.filter((i) => (tab === 'all' || i.status === tab) && (board === 'All' || i.board === board) && i.name.toLowerCase().includes(q.toLowerCase())),
-    [tab, board, q],
+    () => ipos.filter((i) => i.status === tab && (cat === 'All' || i.category === cat) && i.name.toLowerCase().includes(q.toLowerCase())),
+    [ipos, tab, cat, q],
   );
-  const counts = Object.fromEntries(ipoTabs.map((t) => [t.key, ipos.filter((i) => i.status === t.key && (board === 'All' || i.board === board)).length]));
+  const counts = Object.fromEntries(ipoTabs.map((t) => [t.key, ipos.filter((i) => i.status === t.key && (cat === 'All' || i.category === cat)).length]));
 
   return (
     <motion.div variants={fade} className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
       <div className="flex gap-1 overflow-x-auto border-b border-slate-100 px-3 pt-3 scrollbar-hide">
-        {[...ipoTabs, ...(tab === 'all' ? [{ key: 'all', label: 'All IPOs' }] : [])].map((t) => (
+        {ipoTabs.map((t) => (
           <button key={t.key} onClick={() => setTab(t.key)} className={`relative whitespace-nowrap px-4 pb-3 pt-1 text-sm font-semibold transition-colors ${tab === t.key ? 'text-brand-600' : 'text-slate-500 hover:text-slate-800'}`}>
             {t.label}
-            {counts[t.key] !== undefined && <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${tab === t.key ? 'bg-brand-500 text-white' : 'bg-slate-100 text-slate-500'}`}>{counts[t.key]}</span>}
+            <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] ${tab === t.key ? 'bg-brand-500 text-white' : 'bg-slate-100 text-slate-500'}`}>{counts[t.key]}</span>
             {tab === t.key && <motion.span layoutId="ipo-tab" className="absolute bottom-0 left-2 right-2 h-[3px] rounded-t-full bg-brand-500" />}
           </button>
         ))}
       </div>
       <div className="flex flex-col gap-3 border-b border-slate-100 bg-slate-50/60 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-2">
-          {['All', 'Mainboard', 'SME'].map((b) => (
-            <button key={b} onClick={() => setBoard(b)} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${board === b ? 'bg-navy text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-brand-300'}`}>{b}</button>
+        <div className="flex items-center gap-2 overflow-x-auto p-1 scrollbar-hide">
+          <span className="text-xs font-semibold text-slate-400">Category</span>
+          {['All', ...ipoCategories].map((b) => (
+            <button key={b} onClick={() => setCat(b)} className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${cat === b ? 'bg-navy text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-brand-300'}`}>{b}</button>
           ))}
         </div>
-        <div className="relative sm:w-64">
+        <div className="relative shrink-0 sm:w-52">
           <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search IPO" className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-brand-500" />
         </div>
       </div>
       <div className="hidden grid-cols-12 gap-4 bg-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-wide text-slate-400 md:grid">
-        <span className="col-span-4">Company</span><span className="col-span-2">Dates</span><span className="col-span-2">Price band</span><span className="col-span-2">{tab === 'listed' ? 'Listing gain' : 'Subscription / Size'}</span><span className="col-span-2 text-right">Action</span>
+        <span className="col-span-4">Company</span><span className="col-span-2">Dates</span><span className="col-span-2">Price band</span><span className="col-span-2">{tab === 'listed' ? 'Listing gain' : 'Issue size'}</span><span className="col-span-2 text-right">Action</span>
       </div>
       <AnimatePresence mode="popLayout">
         {list.map((i) => <IpoRow key={i.slug} ipo={i} />)}
@@ -128,28 +128,14 @@ const quickLinks = [
   { label: 'Upcoming IPOs', to: '/products/ipo/upcoming' },
   { label: 'Recently Closed', to: '/products/ipo/closed' },
   { label: 'Listed IPOs', to: '/products/ipo/listed' },
-  { label: 'Mainboard IPOs', to: '/products/ipo/mainboard' },
-  { label: 'SME IPOs', to: '/products/ipo/sme' },
   { label: 'Allotment Status', to: '/products/ipo/allotment-status' },
   { label: 'IPO News', to: '/news/ipo' },
-];
-
-const faqs = [
-  { q: 'What is an IPO?', a: 'An Initial Public Offering is when a private company offers its shares to the public for the first time and gets listed on a stock exchange.' },
-  { q: 'What is pre-apply?', a: 'You can place your bid for an upcoming IPO before it opens. We submit it to the exchange on the opening day, so you never miss it.' },
-  { q: 'How much can a retail investor apply for?', a: 'Retail investors (RII) can apply for up to ₹2 lakh in a mainboard IPO. Above that, you apply in the HNI / NII category.' },
-  { q: 'What is the difference between Mainboard and SME IPOs?', a: 'Mainboard IPOs list on the main NSE/BSE platform. SME IPOs list on NSE Emerge or BSE SME, have larger lot sizes and are generally riskier.' },
-  { q: 'When is money debited?', a: 'With UPI/ASBA, funds are only blocked. They are debited only if you get an allotment; otherwise the block is released.' },
-  { q: 'What are DRHP and RHP?', a: 'The Draft Red Herring Prospectus is filed with SEBI before the IPO. The Red Herring Prospectus is the final offer document with price band and dates.' },
-  { q: 'How do I check allotment status?', a: 'Use our allotment status page or the registrar\'s website with your PAN or application number after the allotment date.' },
 ];
 
 export function IPOHub() {
   const { view } = useParams();
   const v = view ? ipoViews[view] : null;
   if (view && !v) return <Navigate to="/products/ipo" replace />;
-  const openCount = ipos.filter((i) => i.status === 'current').length;
-  const upCount = ipos.filter((i) => i.status === 'upcoming').length;
 
   return (
     <>
@@ -159,69 +145,41 @@ export function IPOHub() {
         title={v ? v.title.replace(/IPOs?$/, '') : 'Apply for IPOs in'}
         highlight={v ? 'IPOs' : '2 clicks via UPI'}
         sub={v ? v.sub : "Be an early investor in India's next big companies. Track current, upcoming and listed IPOs, pre-apply, and check allotment — all in one place."}
-        bullets={['Apply via UPI mandate', 'Pre-apply before IPO opens', 'Live subscription status', 'Instant allotment alerts']}
+        bullets={['Apply via UPI mandate', 'Pre-apply before IPO opens', 'Current & upcoming IPO dates', 'Instant allotment alerts']}
         visual="ipo"
         ctaLabel="Apply for IPO"
-        stats={[{ v: String(openCount), l: 'Open now' }, { v: String(upCount), l: 'Upcoming' }, { v: '₹0', l: 'Charges to apply' }]}
+        lead={{ from: 'ipo' }}
+        stats={hubHeroStats['/products/ipo']}
+        statsKey="/products/ipo"
       />
 
       <Section className="!pt-0 bg-white">
-        <motion.div variants={fade} className="mb-6 flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+        <motion.div variants={fade} className="mb-6 flex gap-2 overflow-x-auto p-1 scrollbar-hide">
           {quickLinks.map((l) => (
             <Link key={l.to} to={l.to} className="whitespace-nowrap rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600 ring-1 ring-slate-200 transition hover:bg-brand-50 hover:text-brand-600 hover:ring-brand-300">
               {l.label}
             </Link>
           ))}
         </motion.div>
-        <IpoMarket key={view || 'all'} initialTab={v ? v.tab : 'current'} initialBoard={v?.board || 'All'} />
-      </Section>
-
-      <Section className="bg-[#F6F8FC]">
-        <SectionHeading eyebrow="Big names coming" title="Most awaited IPOs" sub="Companies expected to go public. Get notified the moment dates are announced." />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {ipos.filter((i) => i.logo).map((i) => (
-            <motion.div key={i.slug} variants={fade} whileHover={{ y: -6 }}>
-              <Link to={`/products/ipo/company/${i.slug}`} className="flex h-full flex-col items-center rounded-2xl border border-slate-100 bg-white p-5 text-center shadow-sm transition-shadow hover:shadow-xl hover:shadow-navy/10">
-                <CompanyLogo id={i.logo} name={i.name} size="xl" />
-                <p className="mt-3 text-sm font-bold text-navy">{i.name}</p>
-                <p className="text-[11px] text-slate-400">{i.sector}</p>
-                <span className="mt-2 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">Dates TBA</span>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+        <IpoMarket key={view || 'current'} initialTab={v ? v.tab : 'current'} />
       </Section>
 
       <Section className="bg-white">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <motion.div variants={fade}>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-500">About IPO</p>
-            <h2 className="font-heading text-2xl font-extrabold text-navy sm:text-3xl">What is an IPO and why invest early?</h2>
-            <p className="mt-4 text-slate-600">
-              An Initial Public Offering (IPO) is when a company sells its shares to the public for the first time. Investing in an IPO lets you buy shares at the issue price before they start trading on the exchange — often a chance to be part of a company's growth from day one.
-            </p>
-            <p className="mt-3 text-slate-600">
-              Upcoming IPOs are those whose DRHP has been filed or dates announced. With pre-apply, you can place your bid in advance and we submit it on the opening day.
-            </p>
-          </motion.div>
-          <motion.div variants={fade}>
-            <p className="mb-4 font-heading text-lg font-bold text-navy">Who can invest in an IPO?</p>
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                [TbUser, 'Retail (RII)', 'Up to ₹2 lakh'],
-                [TbUserStar, 'NII / HNI', 'Above ₹2 lakh'],
-                [TbBuildingBank, 'QIB', 'Banks, MFs, FIIs'],
-                [TbBriefcase, 'Employees', 'Reserved quota'],
-                [TbUsersGroup, 'Shareholders', 'Parent company holders'],
-                [TbAnchor, 'Anchor investors', 'Large institutions'],
-              ].map(([Icon, t, d]) => (
-                <div key={t} className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-xl text-brand-600"><Icon /></span>
-                  <div><p className="text-sm font-bold text-navy">{t}</p><p className="text-[11px] text-slate-500">{d}</p></div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+        <SectionHeading eyebrow="Investor categories" title="Who can invest in an IPO?" />
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+          {[
+            [TbUser, 'Retail (RII)', 'Up to ₹2 lakh'],
+            [TbUserStar, 'NII / HNI', 'Above ₹2 lakh'],
+            [TbBuildingBank, 'QIB', 'Banks, MFs, FIIs'],
+            [TbBriefcase, 'Employees', 'Reserved quota'],
+            [TbUsersGroup, 'Shareholders', 'Parent company holders'],
+            [TbAnchor, 'Anchor investors', 'Large institutions'],
+          ].map(([Icon, t, d]) => (
+            <motion.div key={t} variants={fade} className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-sm sm:p-5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-xl text-brand-600"><Icon /></span>
+              <div><p className="text-sm font-bold text-navy">{t}</p><p className="text-[11px] text-slate-500">{d}</p></div>
+            </motion.div>
+          ))}
         </div>
       </Section>
 
@@ -235,51 +193,15 @@ export function IPOHub() {
         ]} />
       </Section>
 
-      <Section className="bg-white">
-        <SectionHeading eyebrow="Before you apply" title="Things to know before applying" />
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[
-            'Read the RHP — business, financials and risks',
-            'Check the price band and minimum lot size',
-            'Understand the objects of the issue',
-            'Compare valuation with listed peers',
-            'Check promoter holding after the IPO',
-            'Look at QIB subscription as a demand signal',
-            'Retail limit is ₹2 lakh per application',
-            'Keep funds in the UPI-linked bank account',
-            'Note allotment and listing dates',
-            'Invest only what you can stay invested with',
-          ].map((t, i) => (
-            <motion.div key={t} variants={fade} className="flex items-start gap-3 rounded-xl border border-slate-100 bg-white p-4">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500 text-[11px] font-bold text-white">{i + 1}</span>
-              <p className="text-sm text-slate-700">{t}</p>
-            </motion.div>
-          ))}
-        </div>
-      </Section>
-
-      <Section className="bg-[#F6F8FC]">
-        <SectionHeading eyebrow="Why Guardian" title="Invest in IPOs with us" />
-        <FeatureGrid cols={4} items={[
-          { icon: TbPercentage, title: '₹0 to apply', desc: 'No charges for IPO applications.' },
-          { icon: TbBolt, title: 'Pre-apply', desc: 'Bid before the IPO opens.' },
-          { icon: TbBulb, title: 'IPO research', desc: 'Our view on every major IPO.' },
-          { icon: TbShieldCheck, title: 'Secure UPI', desc: 'Funds only blocked, never at risk.' },
-        ]} />
-      </Section>
-
-      <Section className="bg-white">
-        <SectionHeading eyebrow="FAQs" title="IPO frequently asked questions" />
-        <FAQ items={faqs} />
-      </Section>
-      <CTABanner title="Don't miss the next big listing" sub="Open a free Demat account and apply for IPOs via UPI." label="Open Demat Account" />
+      <CTABanner title="Don't miss the next big listing" sub="Share your details and our team will help you apply via UPI." label="Apply for an IPO" to={leadUrl('ipo')} />
     </>
   );
 }
 
 export function IPODetail() {
   const { slug } = useParams();
-  const ipo = getIpo(slug);
+  const ipos = useContent('data.ipos', ipoDefaults);
+  const ipo = ipos.find((i) => i.slug === slug);
   if (!ipo) return <Navigate to="/products/ipo" replace />;
   const min = minInvest(ipo);
   const gain = listingGain(ipo);
@@ -300,7 +222,7 @@ export function IPODetail() {
                 <CompanyLogo id={ipo.logo} name={ipo.name} color={colorFor(ipo.slug)} size="xl" />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${ipo.board === 'SME' ? 'bg-amber-50 text-amber-700' : 'bg-brand-50 text-brand-700'}`}>{ipo.board}</span>
+                    <span className="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">{ipo.category}</span>
                     <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">{statusLabel}</span>
                     {ipo.sample && <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">Sample listing</span>}
                   </div>
@@ -338,20 +260,6 @@ export function IPODetail() {
                 </div>
               </div>
 
-              {ipo.subscription && ipo.status !== 'listed' && (
-                <div className="mt-6 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                  <p className="mb-4 font-heading font-bold text-navy">Subscription status</p>
-                  {[['Retail (RII)', ipo.subscription.retail], ['NII / HNI', ipo.subscription.nii], ['QIB', ipo.subscription.qib], ['Total', ipo.subscription.total]].map(([k, x]) => (
-                    <div key={k} className="mb-3">
-                      <div className="mb-1 flex justify-between text-sm"><span className="text-slate-600">{k}</span><b className="text-slate-800">{x}x</b></div>
-                      <div className="h-2 rounded-full bg-slate-100">
-                        <motion.div className="h-full rounded-full bg-brand-500" initial={{ width: 0 }} animate={{ width: `${Math.min(100, (x / Math.max(ipo.subscription.qib, ipo.subscription.nii, ipo.subscription.retail)) * 100)}%` }} transition={{ duration: 1 }} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
               {ipo.status === 'listed' && (
                 <div className="mt-6">
                   <InfoTable head={['Listing details', '']} rows={[
@@ -359,7 +267,6 @@ export function IPODetail() {
                     ['Listing price', `₹${ipo.listingPrice}`],
                     ['Listing gain', `${gain >= 0 ? '+' : ''}${gain.toFixed(1)}%`],
                     ['Current price', `₹${ipo.currentPrice}`],
-                    ['Total subscription', `${ipo.subscription.total}x`],
                   ]} />
                 </div>
               )}
@@ -384,7 +291,7 @@ export function IPODetail() {
                     <p key={t} className="flex items-center gap-2"><FiCheckCircle className="text-emerald-300" /> {t}</p>
                   ))}
                 </div>
-                <Link to={ipo.status === 'closed' ? '/products/ipo/allotment-status' : '/open-account'} className="btn-shine mt-6 flex items-center justify-center gap-2 rounded-lg bg-white py-3 font-semibold text-navy transition hover:bg-silver-light">
+                <Link to={ipo.status === 'closed' ? '/products/ipo/allotment-status' : leadUrl('ipo', ipo.slug)} className="btn-shine mt-6 flex items-center justify-center gap-2 rounded-lg bg-white py-3 font-semibold text-navy transition hover:bg-silver-light">
                   {{ current: 'Apply now', upcoming: ipo.open ? 'Pre-apply now' : 'Notify me', closed: 'Check allotment', listed: 'Buy shares' }[ipo.status]} <FiArrowRight />
                 </Link>
               </div>
@@ -400,17 +307,18 @@ export function IPODetail() {
           {ipos.filter((i) => i.slug !== ipo.slug && i.status === ipo.status).slice(0, 4).map((i) => <IpoRow key={i.slug} ipo={i} />)}
         </div>
       </Section>
-      <CTABanner title="Ready to apply?" sub="Open a free Demat account in 10 minutes and apply via UPI." />
+      <CTABanner title="Ready to apply?" sub="Share your details and our team will help you apply via UPI." label="Apply for an IPO" to={leadUrl('ipo', ipo.slug)} />
     </>
   );
 }
 
 export function AllotmentStatus() {
+  const ipos = useContent('data.ipos', ipoDefaults);
   const eligible = ipos.filter((i) => i.status === 'closed' || i.status === 'listed');
-  const [sel, setSel] = useState(eligible[0].slug);
+  const [sel, setSel] = useState(eligible[0]?.slug || '');
   const [pan, setPan] = useState('');
   const [done, setDone] = useState(false);
-  const ipo = getIpo(sel);
+  const ipo = ipos.find((i) => i.slug === sel);
   const validPan = /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan);
 
   return (
@@ -430,7 +338,7 @@ export function AllotmentStatus() {
             <label className="block text-sm font-medium text-slate-700">
               Select IPO
               <select value={sel} onChange={(e) => { setSel(e.target.value); setDone(false); }} className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 outline-none focus:border-brand-500">
-                {eligible.map((i) => <option key={i.slug} value={i.slug}>{i.name} ({i.board}) — allotment {i.allotment}</option>)}
+                {eligible.map((i) => <option key={i.slug} value={i.slug}>{i.name} — allotment {i.allotment}</option>)}
               </select>
             </label>
             <label className="block text-sm font-medium text-slate-700">
@@ -439,7 +347,7 @@ export function AllotmentStatus() {
             </label>
             <button disabled={!validPan} className="btn-shine w-full rounded-lg bg-brand-500 py-3 font-semibold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50">Check status</button>
           </form>
-          {done && (
+          {done && ipo && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6 flex items-start gap-3 rounded-2xl bg-brand-50 p-4">
               <CompanyLogo id={ipo.logo} name={ipo.name} color={colorFor(ipo.slug)} size="md" />
               <p className="text-sm text-slate-700">
@@ -448,14 +356,6 @@ export function AllotmentStatus() {
             </motion.div>
           )}
         </motion.div>
-      </Section>
-      <Section className="bg-[#F6F8FC]">
-        <SectionHeading eyebrow="FAQs" title="About IPO allotment" />
-        <FAQ items={[
-          { q: 'When is the allotment status available?', a: 'Usually one working day after the IPO closes (T+1), as per SEBI\'s T+3 listing timeline.' },
-          { q: 'What if I don\'t get an allotment?', a: 'The amount blocked in your bank account is released automatically, usually within a day.' },
-          { q: 'When will shares be credited?', a: 'Allotted shares are credited to your demat account one day before the listing date.' },
-        ]} />
       </Section>
     </>
   );
