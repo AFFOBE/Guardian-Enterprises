@@ -12,6 +12,9 @@ import { useSyncExternalStore } from 'react';
 
 export const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : '');
 
+/** True when there is somewhere to save admin changes (dev server or a real backend). */
+export const hasBackend = !!API_URL;
+
 let cache = {};
 const listeners = new Set();
 const emit = () => listeners.forEach((fn) => fn());

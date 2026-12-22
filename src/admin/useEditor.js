@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { useContent, saveContent, isCustomised } from '../services/content';
+import { useContent, saveContent, isCustomised, hasBackend } from '../services/content';
+
+const PREVIEW_MSG = 'Preview mode — changes are not saved yet. Connect the backend to go live.';
 
 /**
  * Draft + save + reset for one content key.
@@ -14,13 +16,17 @@ export function useEditor(contentKey, fallback, validate, prepare) {
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
 
   const run = async (value, okText) => {
+    if (!hasBackend) {
+      setStatus({ ok: false, text: PREVIEW_MSG });
+      return false;
+    }
     setBusy(true);
     try {
       await saveContent(contentKey, value);
       setStatus({ ok: true, text: okText });
       return true;
     } catch {
-      setStatus({ ok: false, text: 'Could not save. Is the dev server running?' });
+      setStatus({ ok: false, text: 'Could not save. Please try again.' });
       return false;
     } finally {
       setBusy(false);

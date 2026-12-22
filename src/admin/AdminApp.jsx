@@ -10,6 +10,7 @@ import {
   TbArticle, TbSettings, TbInfoCircle, TbPhoto, TbChartCandle, TbBox, TbChevronRight, TbBolt,
 } from 'react-icons/tb';
 import infinity from '../assets/brand/infinity.png';
+import { hasBackend } from '../services/content';
 import { siteUrl } from './registry';
 import { tradeMenu, productMenu, findTrade, findProduct } from './pagesConfig';
 import Dashboard from './pages/Dashboard';
@@ -191,8 +192,13 @@ export default function AdminApp() {
             {open ? <TbX className="text-2xl" /> : <TbMenu2 className="text-2xl" />}
           </button>
           <p className="truncate font-heading font-bold text-navy">Guardian Enterprises</p>
-          <span className="ml-auto whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200">No login yet</span>
+          <span className="ml-auto whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-200">{hasBackend ? 'No login yet' : 'Preview'}</span>
         </header>
+        {!hasBackend && (
+          <div className="border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-sm text-amber-800 sm:px-6">
+            <b>Preview mode.</b> You can explore everything here, but changes are <b>not saved yet</b> — saving and secure login start once the backend is connected.
+          </div>
+        )}
         <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
           <Routes>
             <Route path="/" element={<Dashboard />} />
